@@ -141,119 +141,264 @@ children:
           - id: home.hero
             type: frame
             size: [ fill, hug ]
-            layout: { type: flex, direction: column, gap: 32 }
+            layout:
+              type: flex
+              direction: row
+              justifyContent: spaceBetween
+              alignItems: start
             children:
-              - {
-                  id: home.hero.kicker,
-                  type: text,
-                  size: [ hug, hug ],
-                  content: "› whoami",
-                  fontFamily: JetBrains Mono,
-                  fontSize: 14,
-                  color: $accent,
-                  letterSpacing: 2
-                }
-              - {
-                  id: home.hero.title,
-                  type: text,
-                  size: [ hug, hug ],
-                  content: Edward,
-                  fontSize: 104,
-                  fontWeight: 700,
-                  lineHeight: 112,
-                  letterSpacing: -2,
-                  color: $text.primary
-                }
-              - {
-                  id: home.hero.subtitle,
-                  type: text,
-                  size: [ hug, hug ],
-                  content: "Open source author, developer & architect.",
-                  fontSize: 26,
-                  lineHeight: 36,
-                  color: $text.secondary
-                }
-              - id: home.hero.actions
+              - id: home.hero.left
                 type: frame
                 size: [ hug, hug ]
-                layout: { type: flex, direction: row, gap: 16, alignItems: center }
+                layout:
+                  type: flex
+                  direction: column
+                  gap: 32
                 children:
-                  - id: cta.oss
+                  - id: home.hero.kicker
+                    type: text
+                    size: [ hug, hug ]
+                    content: "> whoami"
+                    fontFamily: JetBrains Mono
+                    fontSize: 14
+                    color: $accent
+                    letterSpacing: 2
+                  - id: home.hero.title
+                    type: text
+                    size: [ hug, hug ]
+                    content: Edward
+                    fontSize: 104
+                    fontWeight: 700
+                    lineHeight: 112
+                    letterSpacing: -2
+                    color: $text.primary
+                  - id: home.hero.subtitle
+                    type: text
+                    size: [ hug, hug ]
+                    content: "Open source author, developer & architect."
+                    fontSize: 26
+                    lineHeight: 36
+                    color: $text.secondary
+                  - id: home.hero.actions
                     type: frame
                     size: [ hug, hug ]
                     layout:
-                      {
-                        type: flex,
-                        direction: row,
-                        gap: 10,
-                        alignItems: center,
-                        padding: [ 15, 26 ]
-                      }
-                    fill: $accent
-                    cornerRadius: 10
+                      type: flex
+                      direction: row
+                      gap: 16
+                      alignItems: center
                     children:
-                      - {
-                          id: cta.oss.label,
-                          type: text,
-                          size: [ hug, hug ],
-                          content: Explore open source,
-                          fontSize: 15,
-                          fontWeight: 700,
-                          color: "#0B0E14"
-                        }
-                      - {
-                          id: cta.oss.arrow,
-                          type: svg,
-                          size: [ 16, 16 ],
-                          icon: fas:arrow-right,
-                          fill: "#0B0E14"
-                        }
-                  - id: button.github.hero
+                      - id: cta.oss
+                        type: frame
+                        size: [ hug, hug ]
+                        layout:
+                          type: flex
+                          direction: row
+                          gap: 10
+                          alignItems: center
+                          padding: [ 15, 26 ]
+                        fill: $accent
+                        cornerRadius: 10
+                        children:
+                          - id: cta.oss.label
+                            type: text
+                            size: [ hug, hug ]
+                            content: Explore open source
+                            fontSize: 15
+                            fontWeight: 700
+                            color: "#0B0E14"
+                          - id: cta.oss.arrow
+                            type: svg
+                            size: [ 16, 16 ]
+                            icon: fas:arrow-right
+                            fill: "#0B0E14"
+                      - id: button.github.hero
+                        type: frame
+                        size: [ hug, hug ]
+                        layout:
+                          type: flex
+                          direction: row
+                          gap: 8
+                          alignItems: center
+                          padding: [ 14, 24 ]
+                        cornerRadius: 10
+                        stroke:
+                          color: $border.subtle
+                          width: 1
+                        children:
+                          - id: button.github.hero.icon
+                            type: svg
+                            size: [ 16, 16 ]
+                            icon: fab:github
+                            fill: $text.primary
+                          - id: button.github.hero.label
+                            type: text
+                            size: [ hug, hug ]
+                            content: GitHub
+                            fontSize: 15
+                            fontWeight: 600
+                            color: $text.primary
+                      - id: button.gitee.hero
+                        type: frame
+                        size: [ hug, hug ]
+                        layout:
+                          type: flex
+                          direction: row
+                          alignItems: center
+                          padding: [ 14, 24 ]
+                        cornerRadius: 10
+                        stroke:
+                          color: $border.subtle
+                          width: 1
+                        children:
+                          - id: button.gitee.hero.label
+                            type: text
+                            size: [ hug, hug ]
+                            content: Gitee
+                            fontSize: 15
+                            fontWeight: 600
+                            color: $text.primary
+              - id: home.terminal
+                type: frame
+                size: [ 480, hug ]
+                layout:
+                  type: flex
+                  direction: column
+                fill: "#0E131D"
+                cornerRadius: 14
+                stroke:
+                  color: $border.subtle
+                  width: 1
+                children:
+                  - id: home.terminal.bar
                     type: frame
-                    size: [ hug, hug ]
+                    size: [ fill, 44 ]
                     layout:
-                      {
-                        type: flex,
-                        direction: row,
-                        gap: 8,
-                        alignItems: center,
-                        padding: [ 14, 24 ]
-                      }
-                    cornerRadius: 10
-                    stroke: { color: $border.subtle, width: 1 }
+                      type: flex
+                      direction: row
+                      justifyContent: spaceBetween
+                      alignItems: center
+                      padding: [ 0, 16 ]
+                    stroke:
+                      color: $border.subtle
+                      width: [ 0, 0, 1, 0 ]
                     children:
-                      - {
-                          id: button.github.hero.icon,
-                          type: svg,
-                          size: [ 16, 16 ],
-                          icon: fab:github,
-                          fill: $text.primary
-                        }
-                      - {
-                          id: button.github.hero.label,
-                          type: text,
-                          size: [ hug, hug ],
-                          content: GitHub,
-                          fontSize: 15,
-                          fontWeight: 600,
-                          color: $text.primary
-                        }
-                  - id: button.gitee.hero
+                      - id: home.terminal.dots
+                        type: frame
+                        size: [ hug, hug ]
+                        layout:
+                          type: flex
+                          direction: row
+                          gap: 7
+                        children:
+                          - id: home.terminal.dot.r
+                            type: ellipse
+                            size: [ 10, 10 ]
+                            fill: "#FF5F57"
+                          - id: home.terminal.dot.y
+                            type: ellipse
+                            size: [ 10, 10 ]
+                            fill: "#FEBC2E"
+                          - id: home.terminal.dot.g
+                            type: ellipse
+                            size: [ 10, 10 ]
+                            fill: "#28C840"
+                      - id: home.terminal.title
+                        type: text
+                        size: [ hug, hug ]
+                        content: "edward@arch.run"
+                        fontFamily: JetBrains Mono
+                        fontSize: 12
+                        color: $text.muted
+                  - id: home.terminal.body
                     type: frame
-                    size: [ hug, hug ]
-                    layout: { type: flex, direction: row, alignItems: center, padding: [ 14, 24 ] }
-                    cornerRadius: 10
-                    stroke: { color: $border.subtle, width: 1 }
+                    size: [ fill, hug ]
+                    layout:
+                      type: flex
+                      direction: column
+                      gap: 18
+                      padding: [ 22, 20, 26, 20 ]
                     children:
-                      - {
-                          id: button.gitee.hero.label,
-                          type: text,
-                          size: [ hug, hug ],
-                          content: Gitee,
-                          fontSize: 15,
-                          fontWeight: 600,
-                          color: $text.primary
-                        }
+                      - id: home.terminal.line.1
+                        type: frame
+                        size: [ fill, hug ]
+                        layout:
+                          type: flex
+                          direction: row
+                          gap: 10
+                        children:
+                          - id: home.terminal.line.1.prompt
+                            type: text
+                            size: [ hug, hug ]
+                            content: "$"
+                            fontFamily: JetBrains Mono
+                            fontSize: 14
+                            color: $accent
+                          - id: home.terminal.line.1.cmd
+                            type: text
+                            size: [ hug, hug ]
+                            content: whoami
+                            fontFamily: JetBrains Mono
+                            fontSize: 14
+                            color: $text.primary
+                      - id: home.terminal.out.1
+                        type: text
+                        size: [ fill, hug ]
+                        content: "edward - developer & architect"
+                        fontFamily: JetBrains Mono
+                        fontSize: 14
+                        lineHeight: 22
+                        color: $text.secondary
+                      - id: home.terminal.line.2
+                        type: frame
+                        size: [ fill, hug ]
+                        layout:
+                          type: flex
+                          direction: row
+                          gap: 10
+                        children:
+                          - id: home.terminal.line.2.prompt
+                            type: text
+                            size: [ hug, hug ]
+                            content: "$"
+                            fontFamily: JetBrains Mono
+                            fontSize: 14
+                            color: $accent
+                          - id: home.terminal.line.2.cmd
+                            type: text
+                            size: [ hug, hug ]
+                            content: "ls ~/oss"
+                            fontFamily: JetBrains Mono
+                            fontSize: 14
+                            color: $text.primary
+                      - id: home.terminal.out.2
+                        type: text
+                        size: [ fill, hug ]
+                        content: "micro-community  GB28181  go-pattern-examples"
+                        fontFamily: JetBrains Mono
+                        fontSize: 14
+                        lineHeight: 22
+                        color: $text.secondary
+                      - id: home.terminal.line.3
+                        type: frame
+                        size: [ fill, hug ]
+                        layout:
+                          type: flex
+                          direction: row
+                          gap: 10
+                          alignItems: center
+                        children:
+                          - id: home.terminal.line.3.prompt
+                            type: text
+                            size: [ hug, hug ]
+                            content: "$"
+                            fontFamily: JetBrains Mono
+                            fontSize: 14
+                            color: $accent
+                          - id: home.terminal.cursor
+                            type: rect
+                            size: [ 8, 17 ]
+                            fill: $accent
 
           - id: home.cards
             type: frame
