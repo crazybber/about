@@ -8,4 +8,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (isPrintMode) {
     ws.slides.forEach(slide => slide.show());
   }
+
+  document.querySelectorAll('a[data-dissolve]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      event.preventDefault();
+      const slide = link.closest('.slide');
+      slide.classList.add('is-leaving');
+      setTimeout(() => {
+        window.location.hash = link.getAttribute('href');
+        slide.classList.remove('is-leaving');
+      }, 200);
+    });
+  });
 }, false);

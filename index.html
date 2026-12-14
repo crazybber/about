@@ -2,150 +2,217 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Edward (crazybber) — open source author, developer and architect.">
-<title>github.com/crazybber - By Edward</title>
+<title>arch.run — Edward / crazybber</title>
 <link rel="stylesheet" href="css/webslides.css">
 <link rel="stylesheet" href="css/custom.css">
 </head>
-<body>
+<body class="redesign">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="icon-github" viewBox="0 0 496 512">
     <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
   </symbol>
-  <symbol id="icon-star" viewBox="0 0 576 512">
-    <path d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"/>
+  <symbol id="icon-arrow-right" viewBox="0 0 448 512">
+    <path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/>
   </symbol>
-  <symbol id="icon-code" viewBox="0 0 640 512">
-    <path d="M278.9 511.5l-61-17.7c-6.4-1.8-10-8.5-8.2-14.9L346.2 8.7c1.8-6.4 8.5-10 14.9-8.2l61 17.7c6.4 1.8 10 8.5 8.2 14.9L293.8 503.3c-1.9 6.4-8.5 10.1-14.9 8.2zm-114-112.2l43.5-46.4c4.6-4.9 4.3-12.7-.8-17.2L117 256l90.6-79.7c5.1-4.5 5.5-12.3.8-17.2l-43.5-46.4c-4.5-4.8-12.1-5.1-17-.5L3.8 247.2c-5.1 4.7-5.1 12.8 0 17.5l144.1 135.1c4.9 4.6 12.5 4.4 17-.5zm327.2.6l144.1-135.1c5.1-4.7 5.1-12.8 0-17.5L492.1 112.1c-4.8-4.5-12.4-4.3-17 .5L431.6 159c-4.6 4.9-4.3 12.7.8 17.2L523 256l-90.6 79.7c-5.1 4.5-5.5 12.3-.8 17.2l43.5 46.4c4.5 4.9 12.1 5.1 17 .6z"/>
+  <symbol id="icon-pen-nib" viewBox="0 0 512 512">
+    <path d="M136.6 138.79a64.003 64.003 0 0 0-43.31 41.35L0 460l14.69 14.69L164.8 324.58c-2.99-6.26-4.8-13.18-4.8-20.58 0-26.51 21.49-48 48-48s48 21.49 48 48-21.49 48-48 48c-7.4 0-14.32-1.81-20.58-4.8L37.31 497.31 52 512l279.86-93.29a64.003 64.003 0 0 0 41.35-43.31L416 224 288 96l-151.4 42.79zm361.34-64.62l-60.11-60.11c-18.75-18.75-49.16-18.75-67.91 0l-56.55 56.55 128.02 128.02 56.55-56.55c18.75-18.75 18.75-49.15 0-67.91z"/>
+  </symbol>
+  <symbol id="icon-users" viewBox="0 0 640 512">
+    <path d="M96 224c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm448 0c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm32 32h-64c-17.6 0-33.5 7.1-45.1 18.6 40.3 22.1 68.9 62 75.1 109.4h66c17.7 0 32-14.3 32-32v-32c0-35.3-28.7-64-64-64zm-256 0c61.9 0 112-50.1 112-112S381.9 32 320 32 208 82.1 208 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C179.6 288 128 339.6 128 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zm-223.7-13.4C161.5 263.1 145.6 256 128 256H64c-35.3 0-64 28.7-64 64v32c0 17.7 14.3 32 32 32h65.9c6.3-47.4 34.9-87.3 75.2-109.4z"/>
   </symbol>
 </svg>
 
 <article id="webslides">
-
-  <section class="slide">
-    <header>
-      <div class="wrap">
-        <p>
-          <a href="https://github.com/crazybber/about" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> @crazybber</a>
-          <span class="alignright">
-            <a href="https://github.com/crazybber" class="button ghost" target="_blank" rel="noopener">Go To Github</a>
-            <a href="https://gitee.com/crazybber" class="button ghost" target="_blank" rel="noopener">Go to Gitee</a>
-          </span>
-        </p>
-      </div>
+  <section class="slide design-slide" id="home">
+    <header class="site-header">
+      <div class="brand"><span class="brand-mark"></span><span>arch.run</span></div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#slide=2">About</a>
+        <a href="#slide=3">Skills</a>
+        <a href="#slide=4">Dream</a>
+        <a href="#slide=5">Wish</a>
+        <a href="#slide=6">Open Source</a>
+        <a class="nav-github" href="https://github.com/crazybber" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+      </nav>
     </header>
-    <div class="wrap size-80">
-      <div class="content-left">
-        <h4><img src="img/avatar.jpg" alt="crazybber avatar" class="avatar-40"> Here I AM</h4>
-        <ul class="specs flexblock">
-          <li>
-            <div>
-              <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
-              <h6><a href="#slide=2">Who I am</a></h6>
-              <p>Introduce myself.</p>
-            </div>
-          </li>
-          <li>
-            <div>
-              <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
-              <h6><a href="#slide=3">What I'm good at</a></h6>
-              <p>Know what I can do.</p>
-            </div>
-          </li>
-          <li>
-            <div>
-              <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
-              <h6><a href="#slide=4">My Target</a></h6>
-              <p>I have a great future</p>
-            </div>
-          </li>
-          <li>
-            <div>
-              <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
-              <h6><a href="#slide=5">Best Wish</a></h6>
-              <p>Wish the times</p>
-            </div>
-          </li>
-        </ul>
+    <div class="slide-body home-content">
+      <div class="home-hero">
+        <p class="kicker">› whoami</p>
+        <h1 class="home-title">Edward</h1>
+        <p class="home-subtitle">Open source author, developer &amp; architect.</p>
+        <div class="hero-actions">
+          <a class="cta cta-primary" href="#slide=6" data-dissolve>Explore open source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          <a class="cta cta-secondary" href="https://github.com/crazybber" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+          <a class="cta cta-secondary" href="https://gitee.com/crazybber" target="_blank" rel="noopener">Gitee</a>
+        </div>
       </div>
-      <div class="content-right">
-        <hr>
-        <p>action indicator</p>
-        <ul>
-          <li>Page: ↑/↓/←/→ Space Home End</li>
-          <li>Fullscreen: F</li>
-          <li>Overview: -/+</li>
-          <li>Grid Background: Enter</li>
-          <li>Rolling: Mouse Wheel</li>
-        </ul>
-      </div>
-      <p>links:<br>
-        <a href="https://github.com/micro-community" target="_blank" rel="noopener">https://github.com/micro-community</a><br>
-        <a href="https://notes.arch.run" target="_blank" rel="noopener">https://notes.arch.run</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="slide">
-    <span class="background" style="background-image:url('bg/who-i-am.svg')"></span>
-    <div class="wrap">
-      <div class="content-left bg-trans-dark animated fadeInUp">
-        <h4 class="animated fadeInUp">Who I AM</h4>
-        <hr>
-        <h4 class="animated delay-400 fadeInUp"><strong><a href="repos.html">An Open Souces Author</a></strong></h4>
-        <h4>A Developer &amp; Architect</h4>
+      <div class="home-cards">
+        <a class="home-card" href="#slide=2" data-dissolve>
+          <span class="card-index">01</span>
+          <span class="card-body"><span><span class="card-title">Who I am</span><span class="card-desc">Introduce myself.</span></span><svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
+        <a class="home-card" href="#slide=3" data-dissolve>
+          <span class="card-index">02</span>
+          <span class="card-body"><span><span class="card-title">What I'm good at</span><span class="card-desc">Know what I can do.</span></span><svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
+        <a class="home-card" href="#slide=4" data-dissolve>
+          <span class="card-index">03</span>
+          <span class="card-body"><span><span class="card-title">My target</span><span class="card-desc">I have a great future.</span></span><svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
+        <a class="home-card" href="#slide=5" data-dissolve>
+          <span class="card-index">04</span>
+          <span class="card-body"><span><span class="card-title">Best wish</span><span class="card-desc">Wish the times.</span></span><svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="slide bg-gradient-r">
-    <span class="background dark" style="background-image:url('img/winter-lynx.jpg')"></span>
-    <div class="wrap size-40 aligncenter">
-      <h3>What I am good at</h3>
-      <hr>
-      <ul>
-        <li class="animated fadeInUp">Architecture &amp; Improvement</li>
-        <li class="animated fadeInUp delay-400">RD Development Flow</li>
-        <li class="animated fadeInUp delay-800">Agile &amp; Scrum</li>
-        <li class="animated fadeInUp delay-1200">Building RD Organization &amp; Rule</li>
-        <li class="animated fadeInUp delay-1600">Innovation Motivation</li>
-        <li class="animated fadeInUp delay-2000">Power Product &amp; Business</li>
-      </ul>
+  <section class="slide design-slide" id="about">
+    <header class="site-header">
+      <a class="brand" href="#slide=1" aria-label="arch.run home"><span class="brand-mark"></span><span>arch.run</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#slide=2" aria-current="page">About</a>
+        <a href="#slide=3">Skills</a>
+        <a href="#slide=4">Dream</a>
+        <a href="#slide=5">Wish</a>
+        <a href="#slide=6">Open Source</a>
+        <a class="nav-github" href="https://github.com/crazybber" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+      </nav>
+    </header>
+    <div class="slide-body about-content">
+      <div class="about-left">
+        <p class="kicker">01 / WHO I AM</p>
+        <h2 class="about-title">An open source author, a developer &amp; architect.</h2>
+        <p class="about-desc">I design system architectures and R&amp;D flows, maintain a Golang micro-service community, and write down what I learn in the open.</p>
+        <a class="about-link" href="https://notes.arch.run" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-pen-nib"></use></svg><span>notes.arch.run — personal notes</span></a>
+        <a class="about-link" href="https://github.com/micro-community" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg><span>github.com/micro-community — the community I run</span></a>
+      </div>
+      <aside class="about-profile" aria-label="Profile">
+        <div class="profile-avatar"><img src="img/avatar.jpg" alt="Edward's avatar" width="96" height="96"></div>
+        <div class="profile-names">
+          <p class="profile-name">Edward</p>
+          <p class="profile-handle">@crazybber</p>
+        </div>
+        <div class="profile-divider"></div>
+        <div class="profile-facts">
+          <div class="profile-fact"><span class="fact-key">Focus</span><span class="fact-value">Go, architecture, R&amp;D flow</span></div>
+          <div class="profile-fact"><span class="fact-key">Community</span><span class="fact-value">micro-community</span></div>
+          <div class="profile-fact"><span class="fact-key">Notes</span><span class="fact-value">notes.arch.run</span></div>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <section class="slide bg-black aligncenter">
-    <span class="background" style="background-image:url('bg/cosmos.svg')"></span>
-    <div class="wrap">
-      <h2 class="text-data">Star &amp; Space</h2>
-      <p><code>I have big dream :flying in cosmos</code></p>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="wrap">
-      <div class="quote card-50">
-        <figure><img src="img/davinci.png" alt="Leonardo da Vinci"></figure>
-        <blockquote>
-          <p>“This is the best time,in the flooding of time, we meet each other.” <cite>Edward in Github</cite></p>
-        </blockquote>
+  <section class="slide design-slide" id="skills">
+    <header class="site-header">
+      <a class="brand" href="#slide=1" aria-label="arch.run home"><span class="brand-mark"></span><span>arch.run</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#slide=2">About</a>
+        <a href="#slide=3" aria-current="page">Skills</a>
+        <a href="#slide=4">Dream</a>
+        <a href="#slide=5">Wish</a>
+        <a href="#slide=6">Open Source</a>
+        <a class="nav-github" href="https://github.com/crazybber" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+      </nav>
+    </header>
+    <div class="slide-body skills-content">
+      <div class="section-head">
+        <p class="kicker">02 / WHAT I'M GOOD AT</p>
+        <h2 class="section-title">What I'm good at.</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card"><span class="skill-index">01</span><h3 class="skill-title">Architecture &amp; Improvement</h3></div>
+        <div class="skill-card"><span class="skill-index">02</span><h3 class="skill-title">R&amp;D Development Flow</h3></div>
+        <div class="skill-card"><span class="skill-index">03</span><h3 class="skill-title">Agile &amp; Scrum</h3></div>
+        <div class="skill-card"><span class="skill-index">04</span><h3 class="skill-title">Building R&amp;D Organizations &amp; Rules</h3></div>
+        <div class="skill-card"><span class="skill-index">05</span><h3 class="skill-title">Innovation Motivation</h3></div>
+        <div class="skill-card"><span class="skill-index">06</span><h3 class="skill-title">Product &amp; Business Sense</h3></div>
       </div>
     </div>
   </section>
 
-  <section class="slide bg-primary">
-    <div class="wrap size-60 frame">
-      <h2 class="text-serif aligncenter">Open Source List</h2>
-      <p class="text-symbols">* * *</p>
-      <ul>
-        <li><a href="https://github.com/micro-community" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> micro open community - a golang based Micro Service Community</a></li>
-        <li><a href="https://github.com/GB28181" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> GB28181 - an GB28181 Solution with crossing platform bility</a></li>
-        <li><a href="https://github.com/crazybber/go-pattern-examples" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> go pattern examples - implement for awesome go patterns</a></li>
-        <li><a href="repos.html"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> go-to-more</a></li>
-      </ul>
+  <section class="slide design-slide dream-slide" id="dream">
+    <span class="background" style="background-image:url('img/cosmos.png')"></span>
+    <header class="site-header">
+      <a class="brand" href="#slide=1" aria-label="arch.run home"><span class="brand-mark"></span><span>arch.run</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#slide=2">About</a>
+        <a href="#slide=3">Skills</a>
+        <a href="#slide=4" aria-current="page">Dream</a>
+        <a href="#slide=5">Wish</a>
+        <a href="#slide=6">Open Source</a>
+        <a class="nav-github" href="https://github.com/crazybber" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+      </nav>
+    </header>
+    <div class="slide-body dream-content">
+      <p class="kicker">03 / MY TARGET</p>
+      <h2 class="dream-title">Star &amp; Space</h2>
+      <p class="dream-code"><span class="prompt">$</span> I have a big dream: flying in the cosmos.</p>
     </div>
   </section>
 
+  <section class="slide design-slide" id="wish">
+    <header class="site-header">
+      <a class="brand" href="#slide=1" aria-label="arch.run home"><span class="brand-mark"></span><span>arch.run</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#slide=2">About</a>
+        <a href="#slide=3">Skills</a>
+        <a href="#slide=4">Dream</a>
+        <a href="#slide=5" aria-current="page">Wish</a>
+        <a href="#slide=6">Open Source</a>
+        <a class="nav-github" href="https://github.com/crazybber" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+      </nav>
+    </header>
+    <div class="slide-body wish-content">
+      <figure class="wish-figure"><img src="img/davinci.png" alt="Leonardo da Vinci" width="380" height="420"></figure>
+      <div class="wish-right">
+        <p class="kicker">04 / BEST WISH</p>
+        <p class="wish-mark" aria-hidden="true">“</p>
+        <h2 class="wish-quote">This is the best time. In the flooding of time, we meet each other.</h2>
+        <p class="wish-cite">— Edward, on GitHub</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide design-slide" id="open-source">
+    <header class="site-header">
+      <a class="brand" href="#slide=1" aria-label="arch.run home"><span class="brand-mark"></span><span>arch.run</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#slide=2">About</a>
+        <a href="#slide=3">Skills</a>
+        <a href="#slide=4">Dream</a>
+        <a href="#slide=5">Wish</a>
+        <a href="#slide=6" aria-current="page">Open Source</a>
+        <a class="nav-github" href="https://github.com/crazybber" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+      </nav>
+    </header>
+    <div class="slide-body oss-content">
+      <div class="section-head">
+        <p class="kicker">05 / OPEN SOURCE</p>
+        <h2 class="section-title">Open source list.</h2>
+      </div>
+      <div class="oss-list">
+        <a class="oss-row" href="https://github.com/micro-community" target="_blank" rel="noopener">
+          <span class="oss-texts"><span class="oss-name">micro-community</span><span class="oss-desc">A Golang-based micro service community.</span></span>
+          <span class="oss-right"><span class="oss-url">github.com/micro-community</span><svg class="icon oss-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
+        <a class="oss-row" href="https://github.com/GB28181" target="_blank" rel="noopener">
+          <span class="oss-texts"><span class="oss-name">GB28181</span><span class="oss-desc">A cross-platform GB28181 solution.</span></span>
+          <span class="oss-right"><span class="oss-url">github.com/GB28181</span><svg class="icon oss-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
+        <a class="oss-row" href="https://github.com/crazybber/go-pattern-examples" target="_blank" rel="noopener">
+          <span class="oss-texts"><span class="oss-name">go-pattern-examples</span><span class="oss-desc">Implementations of awesome Go patterns.</span></span>
+          <span class="oss-right"><span class="oss-url">github.com/crazybber/go-pattern-examples</span><svg class="icon oss-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
+        <a class="oss-row" href="https://github.com/crazybber" target="_blank" rel="noopener">
+          <span class="oss-texts"><span class="oss-name">More repositories</span><span class="oss-desc">Everything else lives on my GitHub profile.</span></span>
+          <span class="oss-right"><span class="oss-url">github.com/crazybber</span><svg class="icon oss-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
 </article>
 
 <script src="js/main.js"></script>

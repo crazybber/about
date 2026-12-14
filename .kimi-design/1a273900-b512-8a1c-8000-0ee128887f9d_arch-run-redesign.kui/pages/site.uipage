@@ -1,0 +1,1977 @@
+name: arch.run Site
+
+children:
+  - id: note.home
+    type: text
+    position: [ 0, 76 ]
+    size: [ hug, hug ]
+    content: 首页 Home
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: screen.home
+    type: frame
+    position: [ 0, 140 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: nav.home
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: nav.home.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: nav.home.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: nav.home.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: nav.home.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: nav.home.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.home.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.home.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.home.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.home.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: nav.home.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: nav.home.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: nav.home.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: home.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: column,
+            justifyContent: spaceBetween,
+            padding: [ 72, 80, 64, 80 ]
+          }
+        children:
+          - id: home.hero
+            type: frame
+            size: [ fill, hug ]
+            layout: { type: flex, direction: column, gap: 32 }
+            children:
+              - {
+                  id: home.hero.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "› whoami",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 14,
+                  color: $accent,
+                  letterSpacing: 2
+                }
+              - {
+                  id: home.hero.title,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Edward,
+                  fontSize: 104,
+                  fontWeight: 700,
+                  lineHeight: 112,
+                  letterSpacing: -2,
+                  color: $text.primary
+                }
+              - {
+                  id: home.hero.subtitle,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "Open source author, developer & architect.",
+                  fontSize: 26,
+                  lineHeight: 36,
+                  color: $text.secondary
+                }
+              - id: home.hero.actions
+                type: frame
+                size: [ hug, hug ]
+                layout: { type: flex, direction: row, gap: 16, alignItems: center }
+                children:
+                  - id: cta.oss
+                    type: frame
+                    size: [ hug, hug ]
+                    layout:
+                      {
+                        type: flex,
+                        direction: row,
+                        gap: 10,
+                        alignItems: center,
+                        padding: [ 15, 26 ]
+                      }
+                    fill: $accent
+                    cornerRadius: 10
+                    children:
+                      - {
+                          id: cta.oss.label,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: Explore open source,
+                          fontSize: 15,
+                          fontWeight: 700,
+                          color: "#0B0E14"
+                        }
+                      - {
+                          id: cta.oss.arrow,
+                          type: svg,
+                          size: [ 16, 16 ],
+                          icon: fas:arrow-right,
+                          fill: "#0B0E14"
+                        }
+                  - id: button.github.hero
+                    type: frame
+                    size: [ hug, hug ]
+                    layout:
+                      {
+                        type: flex,
+                        direction: row,
+                        gap: 8,
+                        alignItems: center,
+                        padding: [ 14, 24 ]
+                      }
+                    cornerRadius: 10
+                    stroke: { color: $border.subtle, width: 1 }
+                    children:
+                      - {
+                          id: button.github.hero.icon,
+                          type: svg,
+                          size: [ 16, 16 ],
+                          icon: fab:github,
+                          fill: $text.primary
+                        }
+                      - {
+                          id: button.github.hero.label,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: GitHub,
+                          fontSize: 15,
+                          fontWeight: 600,
+                          color: $text.primary
+                        }
+                  - id: button.gitee.hero
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: row, alignItems: center, padding: [ 14, 24 ] }
+                    cornerRadius: 10
+                    stroke: { color: $border.subtle, width: 1 }
+                    children:
+                      - {
+                          id: button.gitee.hero.label,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: Gitee,
+                          fontSize: 15,
+                          fontWeight: 600,
+                          color: $text.primary
+                        }
+
+          - id: home.cards
+            type: frame
+            size: [ fill, hug ]
+            layout: { type: grid, rows: [ 1fr ], columns: [ 1fr, 1fr, 1fr, 1fr ], gap: 20 }
+            children:
+              - id: card.about
+                type: frame
+                size: [ fill, 176 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: card.about.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "01",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - id: card.about.body
+                    type: frame
+                    size: [ fill, hug ]
+                    layout: { type: flex, direction: row, justifyContent: spaceBetween, alignItems: end }
+                    children:
+                      - id: card.about.texts
+                        type: frame
+                        size: [ hug, hug ]
+                        layout: { type: flex, direction: column, gap: 6 }
+                        children:
+                          - {
+                              id: card.about.title,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: Who I am,
+                              fontSize: 20,
+                              fontWeight: 600,
+                              color: $text.primary
+                            }
+                          - {
+                              id: card.about.desc,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: Introduce myself.,
+                              fontSize: 14,
+                              color: $text.muted
+                            }
+                      - {
+                          id: card.about.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $text.muted
+                        }
+              - id: card.skills
+                type: frame
+                size: [ fill, 176 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: card.skills.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "02",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - id: card.skills.body
+                    type: frame
+                    size: [ fill, hug ]
+                    layout: { type: flex, direction: row, justifyContent: spaceBetween, alignItems: end }
+                    children:
+                      - id: card.skills.texts
+                        type: frame
+                        size: [ hug, hug ]
+                        layout: { type: flex, direction: column, gap: 6 }
+                        children:
+                          - {
+                              id: card.skills.title,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: What I'm good at,
+                              fontSize: 20,
+                              fontWeight: 600,
+                              color: $text.primary
+                            }
+                          - {
+                              id: card.skills.desc,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: Know what I can do.,
+                              fontSize: 14,
+                              color: $text.muted
+                            }
+                      - {
+                          id: card.skills.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $text.muted
+                        }
+              - id: card.dream
+                type: frame
+                size: [ fill, 176 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: card.dream.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "03",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - id: card.dream.body
+                    type: frame
+                    size: [ fill, hug ]
+                    layout: { type: flex, direction: row, justifyContent: spaceBetween, alignItems: end }
+                    children:
+                      - id: card.dream.texts
+                        type: frame
+                        size: [ hug, hug ]
+                        layout: { type: flex, direction: column, gap: 6 }
+                        children:
+                          - {
+                              id: card.dream.title,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: My target,
+                              fontSize: 20,
+                              fontWeight: 600,
+                              color: $text.primary
+                            }
+                          - {
+                              id: card.dream.desc,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: I have a great future.,
+                              fontSize: 14,
+                              color: $text.muted
+                            }
+                      - {
+                          id: card.dream.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $text.muted
+                        }
+              - id: card.wish
+                type: frame
+                size: [ fill, 176 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: card.wish.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "04",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - id: card.wish.body
+                    type: frame
+                    size: [ fill, hug ]
+                    layout: { type: flex, direction: row, justifyContent: spaceBetween, alignItems: end }
+                    children:
+                      - id: card.wish.texts
+                        type: frame
+                        size: [ hug, hug ]
+                        layout: { type: flex, direction: column, gap: 6 }
+                        children:
+                          - {
+                              id: card.wish.title,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: Best wish,
+                              fontSize: 20,
+                              fontWeight: 600,
+                              color: $text.primary
+                            }
+                          - {
+                              id: card.wish.desc,
+                              type: text,
+                              size: [ hug, hug ],
+                              content: Wish the times.,
+                              fontSize: 14,
+                              color: $text.muted
+                            }
+                      - {
+                          id: card.wish.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $text.muted
+                        }
+
+  - id: note.about
+    type: text
+    position: [ 1560, 76 ]
+    size: [ hug, hug ]
+    content: 关于 About
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: screen.about
+    type: frame
+    position: [ 1560, 140 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: nav.about
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: nav.about.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: nav.about.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: nav.about.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: nav.about.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: nav.about.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - {
+                  id: nav.about.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.about.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.about.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.about.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: nav.about.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: nav.about.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: nav.about.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: about.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            gap: 96,
+            alignItems: center,
+            padding: [ 48, 80 ]
+          }
+        children:
+          - id: about.left
+            type: frame
+            size: [ 784, hug ]
+            layout: { type: flex, direction: column, gap: 28 }
+            children:
+              - {
+                  id: about.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "01 / WHO I AM",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 13,
+                  color: $accent,
+                  letterSpacing: 3
+                }
+              - id: about.title
+                type: text
+                size: [ fill, hug ]
+                fontSize: 48
+                fontWeight: 700
+                lineHeight: 58
+                letterSpacing: -1
+                color: $text.primary
+                content: An open source author, a developer & architect.
+              - id: about.desc
+                type: text
+                size: [ 560, hug ]
+                fontSize: 17
+                lineHeight: 28
+                color: $text.secondary
+                content: I design system architectures and R&D flows, maintain a Golang
+                  micro-service community, and write down what I learn in the
+                  open.
+              - id: about.linkrow.notes
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 12,
+                    alignItems: center,
+                    padding: [ 4, 0 ]
+                  }
+                children:
+                  - {
+                      id: about.linkrow.notes.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fas:pen-nib,
+                      fill: $accent
+                    }
+                  - {
+                      id: about.linkrow.notes.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: notes.arch.run — personal notes,
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $text.secondary
+                    }
+              - id: about.linkrow.community
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 12,
+                    alignItems: center,
+                    padding: [ 4, 0 ]
+                  }
+                children:
+                  - {
+                      id: about.linkrow.community.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fas:users,
+                      fill: $accent
+                    }
+                  - {
+                      id: about.linkrow.community.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: github.com/micro-community — the community I run,
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $text.secondary
+                    }
+
+          - id: about.profile
+            type: frame
+            size: [ 400, hug ]
+            layout: { type: flex, direction: column, gap: 20, padding: 32 }
+            fill: $bg.raised
+            cornerRadius: 20
+            stroke: { color: $border.subtle, width: 1 }
+            children:
+              - id: about.profile.avatar
+                type: frame
+                size: [ 96, 96 ]
+                cornerRadius: 48
+                stroke: { color: $accent, width: 2 }
+                layout: { type: free, overflow: hidden }
+                children:
+                  - {
+                      id: about.profile.avatar.img,
+                      type: rect,
+                      position: [ 0, 0 ],
+                      size: [ 96, 96 ],
+                      fill: { type: image, src: assets/avatar.jpg, fit: cover }
+                    }
+              - id: about.profile.names
+                type: frame
+                size: [ fill, hug ]
+                layout: { type: flex, direction: column, gap: 6 }
+                children:
+                  - {
+                      id: about.profile.name,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: Edward,
+                      fontSize: 26,
+                      fontWeight: 700,
+                      color: $text.primary
+                    }
+                  - {
+                      id: about.profile.handle,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "@crazybber",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+              - {
+                  id: about.profile.divider,
+                  type: rect,
+                  size: [ fill, 1 ],
+                  fill: $border.subtle
+                }
+              - id: about.profile.facts
+                type: frame
+                size: [ fill, hug ]
+                layout: { type: flex, direction: column, gap: 16 }
+                children:
+                  - id: about.profile.fact.focus
+                    type: frame
+                    size: [ fill, hug ]
+                    layout: { type: flex, direction: row, justifyContent: spaceBetween, gap: 16 }
+                    children:
+                      - {
+                          id: about.profile.fact.focus.key,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: Focus,
+                          fontSize: 14,
+                          color: $text.muted
+                        }
+                      - {
+                          id: about.profile.fact.focus.value,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: "Go, architecture, R&D flow",
+                          fontSize: 14,
+                          color: $text.primary
+                        }
+                  - id: about.profile.fact.community
+                    type: frame
+                    size: [ fill, hug ]
+                    layout: { type: flex, direction: row, justifyContent: spaceBetween, gap: 16 }
+                    children:
+                      - {
+                          id: about.profile.fact.community.key,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: Community,
+                          fontSize: 14,
+                          color: $text.muted
+                        }
+                      - {
+                          id: about.profile.fact.community.value,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: micro-community,
+                          fontSize: 14,
+                          color: $text.primary
+                        }
+                  - id: about.profile.fact.notes
+                    type: frame
+                    size: [ fill, hug ]
+                    layout: { type: flex, direction: row, justifyContent: spaceBetween, gap: 16 }
+                    children:
+                      - {
+                          id: about.profile.fact.notes.key,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: Notes,
+                          fontSize: 14,
+                          color: $text.muted
+                        }
+                      - {
+                          id: about.profile.fact.notes.value,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: notes.arch.run,
+                          fontSize: 14,
+                          color: $text.primary
+                        }
+
+  - id: note.skills
+    type: text
+    position: [ 3120, 76 ]
+    size: [ hug, hug ]
+    content: 技能 Skills
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: screen.skills
+    type: frame
+    position: [ 3120, 140 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: nav.skills
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: nav.skills.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: nav.skills.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: nav.skills.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: nav.skills.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: nav.skills.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.skills.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - {
+                  id: nav.skills.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.skills.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.skills.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: nav.skills.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: nav.skills.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: nav.skills.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: skills.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: column,
+            gap: 48,
+            justifyContent: center,
+            padding: [ 48, 80 ]
+          }
+        children:
+          - id: skills.head
+            type: frame
+            size: [ fill, hug ]
+            layout: { type: flex, direction: column, gap: 20 }
+            children:
+              - {
+                  id: skills.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "02 / WHAT I'M GOOD AT",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 13,
+                  color: $accent,
+                  letterSpacing: 3
+                }
+              - {
+                  id: skills.title,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: What I'm good at.,
+                  fontSize: 48,
+                  fontWeight: 700,
+                  lineHeight: 58,
+                  letterSpacing: -1,
+                  color: $text.primary
+                }
+          - id: skills.grid
+            type: frame
+            size: [ fill, hug ]
+            layout: { type: grid, rows: [ 1fr, 1fr ], columns: [ 1fr, 1fr, 1fr ], gap: 20 }
+            children:
+              - id: skill.01
+                type: frame
+                size: [ fill, 180 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: skill.01.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "01",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - {
+                      id: skill.01.title,
+                      type: text,
+                      size: [ fill, hug ],
+                      content: Architecture & Improvement,
+                      fontSize: 20,
+                      fontWeight: 600,
+                      lineHeight: 28,
+                      color: $text.primary
+                    }
+              - id: skill.02
+                type: frame
+                size: [ fill, 180 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: skill.02.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "02",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - {
+                      id: skill.02.title,
+                      type: text,
+                      size: [ fill, hug ],
+                      content: R&D Development Flow,
+                      fontSize: 20,
+                      fontWeight: 600,
+                      lineHeight: 28,
+                      color: $text.primary
+                    }
+              - id: skill.03
+                type: frame
+                size: [ fill, 180 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: skill.03.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "03",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - {
+                      id: skill.03.title,
+                      type: text,
+                      size: [ fill, hug ],
+                      content: Agile & Scrum,
+                      fontSize: 20,
+                      fontWeight: 600,
+                      lineHeight: 28,
+                      color: $text.primary
+                    }
+              - id: skill.04
+                type: frame
+                size: [ fill, 180 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: skill.04.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "04",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - {
+                      id: skill.04.title,
+                      type: text,
+                      size: [ fill, hug ],
+                      content: Building R&D Organizations & Rules,
+                      fontSize: 20,
+                      fontWeight: 600,
+                      lineHeight: 28,
+                      color: $text.primary
+                    }
+              - id: skill.05
+                type: frame
+                size: [ fill, 180 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: skill.05.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "05",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - {
+                      id: skill.05.title,
+                      type: text,
+                      size: [ fill, hug ],
+                      content: Innovation Motivation,
+                      fontSize: 20,
+                      fontWeight: 600,
+                      lineHeight: 28,
+                      color: $text.primary
+                    }
+              - id: skill.06
+                type: frame
+                size: [ fill, 180 ]
+                layout: { type: flex, direction: column, justifyContent: spaceBetween, padding: 24 }
+                fill: $bg.raised
+                cornerRadius: 16
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: skill.06.index,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: "06",
+                      fontFamily: JetBrains Mono,
+                      fontSize: 14,
+                      color: $accent
+                    }
+                  - {
+                      id: skill.06.title,
+                      type: text,
+                      size: [ fill, hug ],
+                      content: Product & Business Sense,
+                      fontSize: 20,
+                      fontWeight: 600,
+                      lineHeight: 28,
+                      color: $text.primary
+                    }
+
+  - id: note.dream
+    type: text
+    position: [ 0, 1156 ]
+    size: [ hug, hug ]
+    content: 目标 Dream
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: screen.dream
+    type: frame
+    position: [ 0, 1220 ]
+    size: [ 1440, 900 ]
+    fill: "#05060F"
+    layout: { type: flex, direction: column }
+    children:
+      - id: dream.bg
+        type: rect
+        position: [ 0, 0 ]
+        size: [ 1440, 900 ]
+        fill: { type: image, src: assets/cosmos.png, fit: cover }
+      - id: nav.dream
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        children:
+          - id: nav.dream.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: nav.dream.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: nav.dream.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: nav.dream.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: nav.dream.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.dream.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.dream.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - {
+                  id: nav.dream.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.dream.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: nav.dream.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: "#3A4659", width: 1 }
+                children:
+                  - {
+                      id: nav.dream.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: nav.dream.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: dream.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: column,
+            gap: 28,
+            alignItems: center,
+            justifyContent: center,
+            padding: [ 48, 80 ]
+          }
+        children:
+          - {
+              id: dream.kicker,
+              type: text,
+              size: [ hug, hug ],
+              content: "03 / MY TARGET",
+              fontFamily: JetBrains Mono,
+              fontSize: 13,
+              color: $accent,
+              letterSpacing: 3
+            }
+          - {
+              id: dream.title,
+              type: text,
+              size: [ hug, hug ],
+              content: Star & Space,
+              fontSize: 88,
+              fontWeight: 700,
+              lineHeight: 100,
+              letterSpacing: -2,
+              color: "#EAF6FF"
+            }
+          - id: dream.code
+            type: text
+            size: [ hug, hug ]
+            fontFamily: JetBrains Mono
+            fontSize: 18
+            color: "#9FD0FF"
+            content: '<span style="color:#F0B429;">$</span> I have a big dream: flying in
+              the cosmos.'
+
+  - id: note.wish
+    type: text
+    position: [ 1560, 1156 ]
+    size: [ hug, hug ]
+    content: 祝愿 Wish
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: screen.wish
+    type: frame
+    position: [ 1560, 1220 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: nav.wish
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: nav.wish.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: nav.wish.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: nav.wish.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: nav.wish.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: nav.wish.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.wish.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.wish.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.wish.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - {
+                  id: nav.wish.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: nav.wish.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: nav.wish.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: nav.wish.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: wish.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            gap: 96,
+            alignItems: center,
+            padding: [ 48, 120 ]
+          }
+        children:
+          - id: wish.figure
+            type: frame
+            size: [ 380, 420 ]
+            cornerRadius: 20
+            stroke: { color: $border.subtle, width: 1 }
+            layout: { type: free, overflow: hidden }
+            children:
+              - {
+                  id: wish.figure.img,
+                  type: rect,
+                  position: [ 0, 0 ],
+                  size: [ 380, 420 ],
+                  fill: { type: image, src: assets/davinci.png, fit: cover }
+                }
+          - id: wish.right
+            type: frame
+            size: [ 724, hug ]
+            layout: { type: flex, direction: column, gap: 28 }
+            children:
+              - {
+                  id: wish.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "04 / BEST WISH",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 13,
+                  color: $accent,
+                  letterSpacing: 3
+                }
+              - {
+                  id: wish.mark,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "“",
+                  fontSize: 96,
+                  fontWeight: 700,
+                  color: $accent,
+                  lineHeight: 72
+                }
+              - id: wish.quote
+                type: text
+                size: [ fill, hug ]
+                fontSize: 36
+                fontWeight: 500
+                lineHeight: 54
+                color: $text.primary
+                content: This is the best time. In the flooding of time, we meet each other.
+              - {
+                  id: wish.cite,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "— Edward, on GitHub",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+
+  - id: note.oss
+    type: text
+    position: [ 3120, 1156 ]
+    size: [ hug, hug ]
+    content: 开源 Open Source
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: screen.oss
+    type: frame
+    position: [ 3120, 1220 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: nav.oss
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: nav.oss.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: nav.oss.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: nav.oss.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: nav.oss.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: nav.oss.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.oss.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.oss.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.oss.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: nav.oss.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - id: nav.oss.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: nav.oss.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: nav.oss.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: oss.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: column,
+            gap: 40,
+            justifyContent: center,
+            padding: [ 48, 80 ]
+          }
+        children:
+          - id: oss.head
+            type: frame
+            size: [ fill, hug ]
+            layout: { type: flex, direction: column, gap: 20 }
+            children:
+              - {
+                  id: oss.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "05 / OPEN SOURCE",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 13,
+                  color: $accent,
+                  letterSpacing: 3
+                }
+              - {
+                  id: oss.title,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open source list.,
+                  fontSize: 48,
+                  fontWeight: 700,
+                  lineHeight: 58,
+                  letterSpacing: -1,
+                  color: $text.primary
+                }
+          - id: oss.list
+            type: frame
+            size: [ fill, hug ]
+            layout: { type: flex, direction: column }
+            children:
+              - id: row.micro
+                type: frame
+                size: [ fill, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    justifyContent: spaceBetween,
+                    alignItems: center,
+                    padding: [ 28, 8 ]
+                  }
+                stroke: { color: $border.subtle, width: [ 1, 0, 1, 0 ] }
+                children:
+                  - id: row.micro.texts
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: column, gap: 8 }
+                    children:
+                      - {
+                          id: row.micro.name,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: micro-community,
+                          fontSize: 22,
+                          fontWeight: 600,
+                          color: $text.primary
+                        }
+                      - {
+                          id: row.micro.desc,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: A Golang-based micro service community.,
+                          fontSize: 15,
+                          color: $text.muted
+                        }
+                  - id: row.micro.right
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: row, gap: 12, alignItems: center }
+                    children:
+                      - {
+                          id: row.micro.url,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: github.com/micro-community,
+                          fontFamily: JetBrains Mono,
+                          fontSize: 13,
+                          color: $text.muted
+                        }
+                      - {
+                          id: row.micro.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $accent
+                        }
+              - id: row.gb28181
+                type: frame
+                size: [ fill, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    justifyContent: spaceBetween,
+                    alignItems: center,
+                    padding: [ 28, 8 ]
+                  }
+                stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+                children:
+                  - id: row.gb28181.texts
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: column, gap: 8 }
+                    children:
+                      - {
+                          id: row.gb28181.name,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: GB28181,
+                          fontSize: 22,
+                          fontWeight: 600,
+                          color: $text.primary
+                        }
+                      - {
+                          id: row.gb28181.desc,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: A cross-platform GB28181 solution.,
+                          fontSize: 15,
+                          color: $text.muted
+                        }
+                  - id: row.gb28181.right
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: row, gap: 12, alignItems: center }
+                    children:
+                      - {
+                          id: row.gb28181.url,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: github.com/GB28181,
+                          fontFamily: JetBrains Mono,
+                          fontSize: 13,
+                          color: $text.muted
+                        }
+                      - {
+                          id: row.gb28181.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $accent
+                        }
+              - id: row.gopatterns
+                type: frame
+                size: [ fill, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    justifyContent: spaceBetween,
+                    alignItems: center,
+                    padding: [ 28, 8 ]
+                  }
+                stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+                children:
+                  - id: row.gopatterns.texts
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: column, gap: 8 }
+                    children:
+                      - {
+                          id: row.gopatterns.name,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: go-pattern-examples,
+                          fontSize: 22,
+                          fontWeight: 600,
+                          color: $text.primary
+                        }
+                      - {
+                          id: row.gopatterns.desc,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: Implementations of awesome Go patterns.,
+                          fontSize: 15,
+                          color: $text.muted
+                        }
+                  - id: row.gopatterns.right
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: row, gap: 12, alignItems: center }
+                    children:
+                      - {
+                          id: row.gopatterns.url,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: github.com/crazybber/go-pattern-examples,
+                          fontFamily: JetBrains Mono,
+                          fontSize: 13,
+                          color: $text.muted
+                        }
+                      - {
+                          id: row.gopatterns.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $accent
+                        }
+              - id: row.more
+                type: frame
+                size: [ fill, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    justifyContent: spaceBetween,
+                    alignItems: center,
+                    padding: [ 28, 8 ]
+                  }
+                stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+                children:
+                  - id: row.more.texts
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: column, gap: 8 }
+                    children:
+                      - {
+                          id: row.more.name,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: More repositories,
+                          fontSize: 22,
+                          fontWeight: 600,
+                          color: $text.primary
+                        }
+                      - {
+                          id: row.more.desc,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: Everything else lives on my GitHub profile.,
+                          fontSize: 15,
+                          color: $text.muted
+                        }
+                  - id: row.more.right
+                    type: frame
+                    size: [ hug, hug ]
+                    layout: { type: flex, direction: row, gap: 12, alignItems: center }
+                    children:
+                      - {
+                          id: row.more.url,
+                          type: text,
+                          size: [ hug, hug ],
+                          content: github.com/crazybber,
+                          fontFamily: JetBrains Mono,
+                          fontSize: 13,
+                          color: $text.muted
+                        }
+                      - {
+                          id: row.more.arrow,
+                          type: svg,
+                          size: [ 18, 18 ],
+                          icon: fas:arrow-right,
+                          fill: $accent
+                        }
+
+prototype: |
+  flow home = "screen.home" {
+    viewport: [1440, 900]
+    display: ["fit", "fit"]
+  }
+
+  on click("card.about") { navigate("screen.about", transition: dissolve(200)) }
+  on click("card.skills") { navigate("screen.skills", transition: dissolve(200)) }
+  on click("card.dream") { navigate("screen.dream", transition: dissolve(200)) }
+  on click("card.wish") { navigate("screen.wish", transition: dissolve(200)) }
+  on click("cta.oss") { navigate("screen.oss", transition: dissolve(200)) }
+  on click("button.github.hero") { openUrl("https://github.com/crazybber") }
+  on click("button.gitee.hero") { openUrl("https://gitee.com/crazybber") }
+
+  on click("about.linkrow.notes") { openUrl("https://notes.arch.run") }
+  on click("about.linkrow.community") { openUrl("https://github.com/micro-community") }
+
+  on click("row.micro") { openUrl("https://github.com/micro-community") }
+  on click("row.gb28181") { openUrl("https://github.com/GB28181") }
+  on click("row.gopatterns") { openUrl("https://github.com/crazybber/go-pattern-examples") }
+  on click("row.more") { openUrl("https://github.com/crazybber") }
+
+  on click("nav.home.link.about") { navigate("screen.about", transition: none()) }
+  on click("nav.home.link.skills") { navigate("screen.skills", transition: none()) }
+  on click("nav.home.link.dream") { navigate("screen.dream", transition: none()) }
+  on click("nav.home.link.wish") { navigate("screen.wish", transition: none()) }
+  on click("nav.home.link.oss") { navigate("screen.oss", transition: none()) }
+  on click("nav.home.github") { openUrl("https://github.com/crazybber") }
+
+  on click("nav.about.brand") { navigate("screen.home", transition: none()) }
+  on click("nav.about.link.skills") { navigate("screen.skills", transition: none()) }
+  on click("nav.about.link.dream") { navigate("screen.dream", transition: none()) }
+  on click("nav.about.link.wish") { navigate("screen.wish", transition: none()) }
+  on click("nav.about.link.oss") { navigate("screen.oss", transition: none()) }
+  on click("nav.about.github") { openUrl("https://github.com/crazybber") }
+
+  on click("nav.skills.brand") { navigate("screen.home", transition: none()) }
+  on click("nav.skills.link.about") { navigate("screen.about", transition: none()) }
+  on click("nav.skills.link.dream") { navigate("screen.dream", transition: none()) }
+  on click("nav.skills.link.wish") { navigate("screen.wish", transition: none()) }
+  on click("nav.skills.link.oss") { navigate("screen.oss", transition: none()) }
+  on click("nav.skills.github") { openUrl("https://github.com/crazybber") }
+
+  on click("nav.dream.brand") { navigate("screen.home", transition: none()) }
+  on click("nav.dream.link.about") { navigate("screen.about", transition: none()) }
+  on click("nav.dream.link.skills") { navigate("screen.skills", transition: none()) }
+  on click("nav.dream.link.wish") { navigate("screen.wish", transition: none()) }
+  on click("nav.dream.link.oss") { navigate("screen.oss", transition: none()) }
+  on click("nav.dream.github") { openUrl("https://github.com/crazybber") }
+
+  on click("nav.wish.brand") { navigate("screen.home", transition: none()) }
+  on click("nav.wish.link.about") { navigate("screen.about", transition: none()) }
+  on click("nav.wish.link.skills") { navigate("screen.skills", transition: none()) }
+  on click("nav.wish.link.dream") { navigate("screen.dream", transition: none()) }
+  on click("nav.wish.link.oss") { navigate("screen.oss", transition: none()) }
+  on click("nav.wish.github") { openUrl("https://github.com/crazybber") }
+
+  on click("nav.oss.brand") { navigate("screen.home", transition: none()) }
+  on click("nav.oss.link.about") { navigate("screen.about", transition: none()) }
+  on click("nav.oss.link.skills") { navigate("screen.skills", transition: none()) }
+  on click("nav.oss.link.dream") { navigate("screen.dream", transition: none()) }
+  on click("nav.oss.link.wish") { navigate("screen.wish", transition: none()) }
+  on click("nav.oss.github") { openUrl("https://github.com/crazybber") }

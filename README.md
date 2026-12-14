@@ -14,19 +14,25 @@ python3 -m http.server 8080
 ## 目录结构
 
 ```
-index.html        六页幻灯片主页
-repos.html        开源项目列表页
+index.html        六页幻灯片主页（arch.run Redesign）
+repos.html        旧开源项目列表页，设计稿未覆盖，保持原样
 css/webslides.css WebSlides 样式（沿用原 nodePPT 构建产物）
-css/custom.css    图标等少量自定义样式
+css/custom.css    当前设计稿的颜色、布局、组件与响应式样式
 js/webslides.js   WebSlides 引擎（键盘、滚轮、全屏、总览等）
-js/main.js        页面初始化（new WebSlides({ loop: false })）
+js/main.js        页面初始化与首页卡片的 200ms 淡出跳转
 js/index.js       主页入口（原构建产物的 webpack runtime）
 js/repos.js       repos 页入口
-bg/               自制 SVG 背景（who-i-am / cosmos）
-img/              头像、插图、壁纸等本地图片
+fonts/            本地 JetBrains Mono 字体与 OFL 许可证
+img/              头像、插图、cosmos 背景等本地图片
 CNAME             GitHub Pages 自定义域名
 .nojekyll         跳过 Jekyll 处理
 ```
+
+## Kimi Design
+
+设计源：`.kimi-design/1a273900-b512-8a1c-8000-0ee128887f9d_arch-run-redesign.kui/index.kui`。
+画框：`screen.home`、`screen.about`、`screen.skills`、`screen.dream`、`screen.wish`、`screen.oss`。
+设计文件是只读输入；修改页面代码时不要直接改写 KUI。同步新版设计：`kimix design sync`。
 
 ## 部署
 

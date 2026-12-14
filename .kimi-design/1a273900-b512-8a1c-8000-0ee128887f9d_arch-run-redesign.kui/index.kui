@@ -1,0 +1,34 @@
+version: v1
+name: arch.run Redesign
+
+tokens:
+  bg.base:
+    type: color
+    values: "#0B0E14"
+  bg.raised:
+    type: color
+    values: "#121826"
+  border.subtle:
+    type: color
+    values: "#232E40"
+  text.primary:
+    type: color
+    values: "#EDF2F7"
+  text.secondary:
+    type: color
+    values: "#9AA7B8"
+  text.muted:
+    type: color
+    values: "#64748B"
+  accent:
+    type: color
+    values: "#F0B429"
+
+customFonts:
+  - {
+      family: JetBrains Mono,
+      src: "https://fonts.googleapis.com/css2?family=JetBrains+Mono"
+    }
+
+pages:
+  - pages/site.uipage

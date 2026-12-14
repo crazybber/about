@@ -1,2 +1,4 @@
 .DS_Store
 Thumbs.db
+.kimi-design/**/*.lock
+.kimi-design/.sync.lock
