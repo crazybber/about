@@ -1662,6 +1662,621 @@ children:
                   color: $text.muted
                 }
 
+  - id: note.flow1
+    type: text
+    position: [ 1560, 2236 ]
+    size: [ hug, hug ]
+    content: 方案A 长曝光水流
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: note.flow2
+    type: text
+    position: [ 3120, 2236 ]
+    size: [ hug, hug ]
+    content: 方案B 粒子时间流
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: note.flow3
+    type: text
+    position: [ 4680, 2236 ]
+    size: [ hug, hug ]
+    content: 方案C 丝绸波浪
+    fontSize: 36
+    fontWeight: 700
+    color: "#000000"
+
+  - id: screen.wish.flow1
+    type: frame
+    position: [ 1560, 2300 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: f1.nav.wish
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: f1.nav.wish.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: f1.nav.wish.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: f1.nav.wish.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: f1.nav.wish.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: f1.nav.wish.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f1.nav.wish.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f1.nav.wish.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f1.nav.wish.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - {
+                  id: f1.nav.wish.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: f1.nav.wish.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: f1.nav.wish.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: f1.nav.wish.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: wish.flow1.bg
+        type: rect
+        position: [ 0, 0 ]
+        size: [ 1440, 900 ]
+        fill:
+          type: image
+          src: assets/flow-1.png
+          fit: cover
+          opacity: 0.5
+      - id: f1.wish.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            gap: 96,
+            alignItems: center,
+            padding: [ 48, 120 ]
+          }
+        children:
+          - id: f1.wish.figure
+            type: frame
+            size: [ 380, 420 ]
+            cornerRadius: 20
+            stroke: { color: $border.subtle, width: 1 }
+            layout: { type: free, overflow: hidden }
+            children:
+              - {
+                  id: f1.wish.figure.img,
+                  type: rect,
+                  position: [ 0, 0 ],
+                  size: [ 380, 420 ],
+                  fill: { type: image, src: assets/davinci.png, fit: cover }
+                }
+          - id: f1.wish.right
+            type: frame
+            size: [ 724, hug ]
+            layout: { type: flex, direction: column, gap: 28 }
+            children:
+              - {
+                  id: f1.wish.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "04 / BEST WISH",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 13,
+                  color: $accent,
+                  letterSpacing: 3
+                }
+              - {
+                  id: f1.wish.mark,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "“",
+                  fontSize: 96,
+                  fontWeight: 700,
+                  color: $accent,
+                  lineHeight: 72
+                }
+              - id: f1.wish.quote
+                type: text
+                size: [ fill, hug ]
+                fontSize: 36
+                fontWeight: 500
+                lineHeight: 54
+                color: $text.primary
+                content: This is the best time. In the flooding of time, we meet each other.
+              - {
+                  id: f1.wish.cite,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "— Edward, on GitHub",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+
+  - id: screen.wish.flow2
+    type: frame
+    position: [ 3120, 2300 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: f2.nav.wish
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: f2.nav.wish.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: f2.nav.wish.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: f2.nav.wish.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: f2.nav.wish.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: f2.nav.wish.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f2.nav.wish.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f2.nav.wish.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f2.nav.wish.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - {
+                  id: f2.nav.wish.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: f2.nav.wish.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: f2.nav.wish.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: f2.nav.wish.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: wish.flow2.bg
+        type: rect
+        position: [ 0, 0 ]
+        size: [ 1440, 900 ]
+        fill:
+          type: image
+          src: assets/flow-2.png
+          fit: cover
+          opacity: 0.5
+      - id: f2.wish.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            gap: 96,
+            alignItems: center,
+            padding: [ 48, 120 ]
+          }
+        children:
+          - id: f2.wish.figure
+            type: frame
+            size: [ 380, 420 ]
+            cornerRadius: 20
+            stroke: { color: $border.subtle, width: 1 }
+            layout: { type: free, overflow: hidden }
+            children:
+              - {
+                  id: f2.wish.figure.img,
+                  type: rect,
+                  position: [ 0, 0 ],
+                  size: [ 380, 420 ],
+                  fill: { type: image, src: assets/davinci.png, fit: cover }
+                }
+          - id: f2.wish.right
+            type: frame
+            size: [ 724, hug ]
+            layout: { type: flex, direction: column, gap: 28 }
+            children:
+              - {
+                  id: f2.wish.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "04 / BEST WISH",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 13,
+                  color: $accent,
+                  letterSpacing: 3
+                }
+              - {
+                  id: f2.wish.mark,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "“",
+                  fontSize: 96,
+                  fontWeight: 700,
+                  color: $accent,
+                  lineHeight: 72
+                }
+              - id: f2.wish.quote
+                type: text
+                size: [ fill, hug ]
+                fontSize: 36
+                fontWeight: 500
+                lineHeight: 54
+                color: $text.primary
+                content: This is the best time. In the flooding of time, we meet each other.
+              - {
+                  id: f2.wish.cite,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "— Edward, on GitHub",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+
+  - id: screen.wish.flow3
+    type: frame
+    position: [ 4680, 2300 ]
+    size: [ 1440, 900 ]
+    fill: $bg.base
+    layout: { type: flex, direction: column }
+    children:
+      - id: f3.nav.wish
+        type: frame
+        size: [ fill, 72 ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            justifyContent: spaceBetween,
+            alignItems: center,
+            padding: [ 0, 80 ]
+          }
+        stroke: { color: $border.subtle, width: [ 0, 0, 1, 0 ] }
+        children:
+          - id: f3.nav.wish.brand
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 10, alignItems: center }
+            children:
+              - {
+                  id: f3.nav.wish.mark,
+                  type: rect,
+                  size: [ 12, 12 ],
+                  cornerRadius: 3,
+                  fill: $accent
+                }
+              - {
+                  id: f3.nav.wish.logo,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: arch.run,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: $text.primary
+                }
+          - id: f3.nav.wish.links
+            type: frame
+            size: [ hug, hug ]
+            layout: { type: flex, direction: row, gap: 32, alignItems: center }
+            children:
+              - {
+                  id: f3.nav.wish.link.about,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: About,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f3.nav.wish.link.skills,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Skills,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f3.nav.wish.link.dream,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Dream,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - {
+                  id: f3.nav.wish.link.wish,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Wish,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: $text.primary
+                }
+              - {
+                  id: f3.nav.wish.link.oss,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: Open Source,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+              - id: f3.nav.wish.github
+                type: frame
+                size: [ hug, hug ]
+                layout:
+                  {
+                    type: flex,
+                    direction: row,
+                    gap: 8,
+                    alignItems: center,
+                    padding: [ 9, 16 ]
+                  }
+                cornerRadius: 8
+                stroke: { color: $border.subtle, width: 1 }
+                children:
+                  - {
+                      id: f3.nav.wish.github.icon,
+                      type: svg,
+                      size: [ 16, 16 ],
+                      icon: fab:github,
+                      fill: $text.primary
+                    }
+                  - {
+                      id: f3.nav.wish.github.label,
+                      type: text,
+                      size: [ hug, hug ],
+                      content: GitHub,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: $text.primary
+                    }
+
+      - id: wish.flow3.bg
+        type: rect
+        position: [ 0, 0 ]
+        size: [ 1440, 900 ]
+        fill:
+          type: image
+          src: assets/flow-3.png
+          fit: cover
+          opacity: 0.5
+      - id: f3.wish.content
+        type: frame
+        size: [ fill, fill ]
+        layout:
+          {
+            type: flex,
+            direction: row,
+            gap: 96,
+            alignItems: center,
+            padding: [ 48, 120 ]
+          }
+        children:
+          - id: f3.wish.figure
+            type: frame
+            size: [ 380, 420 ]
+            cornerRadius: 20
+            stroke: { color: $border.subtle, width: 1 }
+            layout: { type: free, overflow: hidden }
+            children:
+              - {
+                  id: f3.wish.figure.img,
+                  type: rect,
+                  position: [ 0, 0 ],
+                  size: [ 380, 420 ],
+                  fill: { type: image, src: assets/davinci.png, fit: cover }
+                }
+          - id: f3.wish.right
+            type: frame
+            size: [ 724, hug ]
+            layout: { type: flex, direction: column, gap: 28 }
+            children:
+              - {
+                  id: f3.wish.kicker,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "04 / BEST WISH",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 13,
+                  color: $accent,
+                  letterSpacing: 3
+                }
+              - {
+                  id: f3.wish.mark,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "“",
+                  fontSize: 96,
+                  fontWeight: 700,
+                  color: $accent,
+                  lineHeight: 72
+                }
+              - id: f3.wish.quote
+                type: text
+                size: [ fill, hug ]
+                fontSize: 36
+                fontWeight: 500
+                lineHeight: 54
+                color: $text.primary
+                content: This is the best time. In the flooding of time, we meet each other.
+              - {
+                  id: f3.wish.cite,
+                  type: text,
+                  size: [ hug, hug ],
+                  content: "— Edward, on GitHub",
+                  fontFamily: JetBrains Mono,
+                  fontSize: 14,
+                  color: $text.muted
+                }
+
   - id: note.oss
     type: text
     position: [ 3120, 1156 ]
