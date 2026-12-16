@@ -21,6 +21,8 @@ css/custom.css    当前设计稿的颜色、布局、组件与响应式样式
 js/webslides.js   WebSlides 引擎（键盘、滚轮、全屏、总览等）
 js/main.js        页面初始化与首页卡片的 200ms 淡出跳转
 js/wish-flow.js   第五页方案 B 粒子时间流，支持离屏暂停和减少动画降级
+js/dream-space.js 第四页深空呼吸、三层星空、轻微视差与偶发流星
+js/about-network.js 第二页神经网络数据流、光脉冲与扫描光
 js/index.js       主页入口（原构建产物的 webpack runtime）
 js/repos.js       repos 页入口
 fonts/            本地 JetBrains Mono 字体与 OFL 许可证

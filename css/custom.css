@@ -306,6 +306,61 @@
 }
 
 /* About */
+.about-tech {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(100,180,220,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100,180,220,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0.25), #000 90%);
+}
+
+.about-tech canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-scan {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, rgba(100,205,235,0.055), transparent);
+  opacity: 0;
+  transform: translateX(-40vw) skewX(-16deg);
+  animation: none;
+}
+
+.design-slide:not(.current) .about-scan {
+  animation-play-state: paused;
+}
+
+@keyframes about-scan {
+  0% {
+    opacity: 0;
+    transform: translateX(-40vw) skewX(-16deg);
+  }
+  18%, 78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(140vw) skewX(-16deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-scan {
+    animation: about-scan 12s linear infinite;
+  }
+}
+
 .about-content {
   display: flex;
   align-items: center;
@@ -470,6 +525,41 @@
 }
 
 /* Dream */
+.cosmos-nebula {
+  --nebula-x: 0px;
+  --nebula-y: 0px;
+  transform-origin: center;
+  animation: cosmos-breathe 28s ease-in-out infinite alternate;
+}
+
+.dream-slide:not(.current) .cosmos-nebula {
+  animation-play-state: paused;
+}
+
+.dream-space {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dream-space canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes cosmos-breathe {
+  from {
+    transform: translate(var(--nebula-x), var(--nebula-y)) scale(1.03);
+    opacity: 0.84;
+  }
+  to {
+    transform: translate(var(--nebula-x), var(--nebula-y)) scale(1.08);
+    opacity: 1;
+  }
+}
+
 .dream-slide {
   background: #05060f;
 }
@@ -878,6 +968,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cosmos-nebula {
+    animation: none;
+  }
+
   .design-slide * {
     scroll-behavior: auto !important;
   }
