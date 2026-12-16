@@ -416,6 +416,68 @@
   overflow-wrap: anywhere;
 }
 
+.about-reading {
+  width: 560px;
+  max-width: 100%;
+  margin-top: 4px;
+}
+
+.reading-label {
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.reading-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-subtle);
+  list-style: none;
+}
+
+.reading-list li {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.reading-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.reading-list a:hover .reading-title,
+.reading-list a:focus-visible .reading-title {
+  color: var(--accent);
+}
+
+.reading-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.reading-tag {
+  flex: none;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
 .about-profile {
   display: flex;
   flex: 0 0 400px;
@@ -488,6 +550,21 @@
 .profile-fact .fact-value {
   color: var(--text-primary);
   text-align: right;
+}
+
+.profile-fact-link {
+  color: inherit;
+  border-radius: 4px;
+}
+
+.profile-fact-link .fact-value {
+  color: var(--accent);
+}
+
+.profile-fact-link:hover .fact-value,
+.profile-fact-link:focus-visible .fact-value {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Skills */
