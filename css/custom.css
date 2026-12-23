@@ -26,6 +26,7 @@
 
 .design-slide {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 0;
   background: var(--bg-base);
   color: var(--text-primary);
@@ -206,10 +207,21 @@
   letter-spacing: -2px;
 }
 
+.home-handle {
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
 .home-subtitle {
+  max-width: 1080px;
   color: var(--text-secondary);
   font-size: 26px;
   line-height: 36px;
+  text-wrap: balance;
 }
 
 .home-lead {
@@ -257,21 +269,34 @@
 
 .home-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 48px;
+  margin-top: 40px;
 }
 
 .home-card {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 176px;
+  min-width: 0;
+  min-height: 208px;
   padding: 24px;
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
   background: var(--bg-raised);
   color: var(--text-primary);
+  transition: border-color 160ms ease;
+}
+
+.home-card > article {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+
+.home-card:hover {
+  border-color: var(--accent);
 }
 
 .card-index,
@@ -292,9 +317,9 @@
 
 .card-title {
   display: block;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 27px;
 }
 
 .card-desc {
@@ -585,8 +610,7 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 180px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -594,7 +618,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 180px;
+  gap: 28px;
+  min-height: 170px;
   padding: 24px;
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
@@ -606,6 +631,13 @@
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
+}
+
+.skill-desc {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 23px;
 }
 
 /* Dream */
@@ -757,8 +789,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 40px;
-  padding: 48px 80px;
+  gap: 20px;
+  padding: 24px 80px;
 }
 
 .oss-list {
@@ -771,7 +803,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 28px 8px;
+  padding: 12px 8px;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-primary);
 }
@@ -820,6 +852,75 @@
   color: var(--accent);
 }
 
+.slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.slide-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.slide-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--text-secondary);
+}
+
+.slide-footer a:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+  .home-content {
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+
+  .home-hero {
+    gap: 14px;
+  }
+
+  .home-title {
+    font-size: 84px;
+    line-height: 92px;
+  }
+
+  .home-subtitle {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .home-lead {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .home-cards {
+    margin-top: 24px;
+  }
+
+  .home-card {
+    min-height: 168px;
+    padding: 20px;
+  }
+
+  .home-card > article {
+    gap: 14px;
+  }
+}
+
 @media (max-width: 1200px) {
   .site-header {
     padding: 0 40px;
@@ -841,7 +942,7 @@
   }
 
   .home-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .about-content {
@@ -866,7 +967,17 @@
 
 @media (max-width: 900px) {
   .design-slide {
-    min-height: 100svh;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .home-cards {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+
+  .home-card {
+    min-height: 0;
   }
 
   .site-header {
@@ -929,7 +1040,7 @@
   }
 
   .skill-card {
-    height: 160px;
+    height: auto;
   }
 
   .dream-title {
@@ -979,6 +1090,13 @@
     letter-spacing: -1px;
   }
 
+  .home-handle {
+    display: block;
+    margin-top: 4px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+
   .home-subtitle {
     font-size: 20px;
     line-height: 30px;
@@ -989,7 +1107,9 @@
   }
 
   .home-card {
-    height: 150px;
+    height: auto;
+    min-height: 160px;
+    padding: 20px;
   }
 
   .about-content,
@@ -1008,7 +1128,7 @@
   }
 
   .skill-card {
-    height: 140px;
+    height: auto;
   }
 
   .dream-content {
@@ -1042,6 +1162,16 @@
 
   .oss-right {
     margin-left: auto;
+  }
+
+  .slide-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .slide-footer nav {
+    gap: 8px 20px;
   }
 }
 

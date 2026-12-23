@@ -14,7 +14,10 @@ python3 -m http.server 8080
 ## 目录结构
 
 ```
-index.html        六页幻灯片主页（arch.run Redesign）
+index.html        六页 Slide 个人名片：身份、精选证据、思考方式、愿景与开源
+agent.md          面向 Agent 的公开上下文、阅读顺序与引用边界
+llms.txt          简短公开索引与三篇人工精选
+.well-known/ai-context.json  结构化站点上下文与精选数据
 repos.html        旧开源项目列表页，设计稿未覆盖，保持原样
 css/webslides.css WebSlides 样式（沿用原 nodePPT 构建产物）
 css/custom.css    当前设计稿的颜色、布局、组件与响应式样式
@@ -36,6 +39,12 @@ CNAME             GitHub Pages 自定义域名
 设计源：`.kimi-design/1a273900-b512-8a1c-8000-0ee128887f9d_arch-run-redesign.kui/index.kui`。
 画框：`screen.home`、`screen.about`、`screen.skills`、`screen.dream`、`screen.wish`、`screen.oss`。
 设计文件是只读输入；修改页面代码时不要直接改写 KUI。同步新版设计：`kimix design sync`。
+
+## 公开内容与 Agent Context
+
+根域是六页 Slide 个人名片；完整文章、持续修订和阅读路径以 <https://notes.arch.run/> 为准。首页三篇精选采用人工策划，不自动生成最新文章列表。
+
+精选变化时同步更新 `index.html`、`agent.md`、`llms.txt` 和 `.well-known/ai-context.json`，并复核公开边界、真实链接与 `last_reviewed` 日期。这些路径是本项目约定，不代表强制行业标准。
 
 ## 部署
 

@@ -1,0 +1,26 @@
+# Edward / crazybber
+
+> Public personal namecard for Edward: industrial software and complex systems, business architecture and applied AI, engineering experiments and open source. The root site is a curated six-slide namecard; notes.arch.run is the authoritative content source.
+
+## Public context
+
+- [Agent context](https://arch.run/agent.md): Identity, reading order, freshness, boundaries and citation guidance.
+- [Structured AI context](https://arch.run/.well-known/ai-context.json): Machine-readable site and selected-work metadata.
+- [About Edward](https://notes.arch.run/about/): Public biography and current focus.
+- [Notes Agent Context](https://notes.arch.run/agent-context/): Broader public background and analysis frameworks.
+
+## Selected works
+
+- [引入外部资源：研发容量、接手节奏与协作边界](https://notes.arch.run/wiki/external-resource-delivery-capacity/): Effective capacity, ramp-up curves, Gates and collaboration boundaries.
+- [业务架构：把做什么、为谁做、怎么闭环想清楚再动手](https://notes.arch.run/blog/2026-12-16-business-architecture/): Objectives, stakeholders and closed loops in an illustrative industrial AI scenario.
+- [真正的网络爬虫：会读取 DOM 的八足动画](https://notes.arch.run/lab/spidering/): A native Web experiment using real DOM indexing and inverse kinematics.
+
+## Continue reading
+
+- [EA Key Notes](https://notes.arch.run/): Essays, wiki, TIL and lab projects.
+- [Start here](https://notes.arch.run/start-here/): Curated reading paths.
+- [GitHub](https://github.com/crazybber): Public code and repositories.
+- [Gitee](https://gitee.com/crazybber): Public Gitee profile.
+- [Arch Wiki](https://arch.wiki/): Independent open-source architecture and engineering notes.
+
+Selected works are manually curated, not an automatic latest-content feed. Cite notes article pages for complete viewpoints. Last reviewed: 2026-12-23.

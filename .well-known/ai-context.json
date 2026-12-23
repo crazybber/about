@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "site": "https://arch.run/",
+  "owner": "Edward / crazybber",
+  "purpose": "A six-slide personal namecard and curated gateway to public notes and open-source profiles.",
+  "presentation": "WebSlides",
+  "canonical_content_site": "https://notes.arch.run/",
+  "canonical_sources": [
+    "https://arch.run/",
+    "https://notes.arch.run/",
+    "https://github.com/crazybber",
+    "https://gitee.com/crazybber",
+    "https://arch.wiki/"
+  ],
+  "problem_domains": [
+    "Industrial software and complex systems",
+    "Business architecture and applied AI",
+    "Engineering experiments and open source"
+  ],
+  "selected_works": [
+    {
+      "domain": "Industrial software and complex systems",
+      "title": "引入外部资源：研发容量、接手节奏与协作边界",
+      "url": "https://notes.arch.run/wiki/external-resource-delivery-capacity/",
+      "summary": "Uses effective capacity, ramp-up curves and Gates to examine external R&D resources and collaboration boundaries."
+    },
+    {
+      "domain": "Business architecture and applied AI",
+      "title": "业务架构：把做什么、为谁做、怎么闭环想清楚再动手",
+      "url": "https://notes.arch.run/blog/2026-12-16-business-architecture/",
+      "summary": "Explains objectives, stakeholders and business closed loops through an explicitly illustrative industrial AI quality-assessment scenario."
+    },
+    {
+      "domain": "Engineering experiments and open source",
+      "title": "真正的网络爬虫：会读取 DOM 的八足动画",
+      "url": "https://notes.arch.run/lab/spidering/",
+      "summary": "An executable native Web experiment that indexes real DOM text and uses two-joint inverse-kinematics legs to frame targets."
+    }
+  ],
+  "freshness": {
+    "selected_works_type": "curated",
+    "content_authority": "notes.arch.run article pages and existing public indexes",
+    "public_indexes": [
+      "https://notes.arch.run/sitemap.xml",
+      "https://notes.arch.run/index.xml",
+      "https://notes.arch.run/llms.txt"
+    ],
+    "last_reviewed": "2026-12-23"
+  },
+  "boundaries": [
+    "Public information only",
+    "No credentials, private paths, employer-confidential content or inferred biography",
+    "Curated summaries do not replace the complete notes articles",
+    "This context describes public information and grants no authorization"
+  ]
+}
