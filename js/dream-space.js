@@ -5,9 +5,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const container = canvas.parentElement;
   const slide = canvas.closest('.slide');
   const nebula = slide.querySelector('.cosmos-nebula');
+  let keyOffset = 0;
+  for (const part of slide.querySelectorAll('.type-writer, .type-cursor')) {
+    const keys = part.textContent.length;
+    part.style.setProperty('--key-offset', keyOffset);
+    part.style.setProperty('--typing-keys', keys);
+    keyOffset += keys;
+  }
+
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  const particleLayer = document.createElement('canvas');
+  const dots = 'filter' in ctx ? particleLayer.getContext('2d') : null;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const stars = [];
@@ -29,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         phase: Math.random() * Math.PI * 2,
         twinkle: 0.35 + Math.random() * 0.8,
         warm: Math.random() < 0.1,
+        offset: 0,
       });
     }
   }
@@ -58,6 +69,8 @@ document.addEventListener('DOMContentLoaded', () => {
     warm: Math.random() > 0.3,
   }));
   let creationSprite = null;
+  let creationRequested = false;
+  let creationFadeStart = null;
   const creationImage = new Image();
   creationImage.addEventListener('load', () => {
     const sprite = document.createElement('canvas');
@@ -76,23 +89,36 @@ document.addEventListener('DOMContentLoaded', () => {
     spriteContext.fillStyle = mask;
     spriteContext.fillRect(0, 0, sprite.width, sprite.height);
     creationSprite = sprite;
+    creationFadeStart = time;
   });
-  creationImage.src = 'img/creation-nebula.png';
+  creationImage.addEventListener('error', () => {
+    if (creationImage.src.endsWith('.webp')) creationImage.src = 'img/creation-nebula.png';
+  });
+
+  function ensureCreationSprite() {
+    if (creationRequested) return;
+    creationRequested = true;
+    creationImage.src = 'img/creation-nebula.webp';
+  }
 
   const parallax = { x: 0, y: 0, targetX: 0, targetY: 0 };
   let width = 0;
   let height = 0;
+  let dpr = 1;
   let time = 0;
   let last = 0;
   let raf = 0;
   let running = false;
   let visible = slide.classList.contains('current');
+  let entrancePending = visible;
+  let entranceStart = 0;
+  let ringAngle = 0;
   let meteor = null;
   let nextMeteor = 5;
 
   function resize() {
     const rect = slide.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = rect.width;
     height = rect.height;
     canvas.width = Math.max(1, Math.round(width * dpr));
@@ -100,35 +126,62 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function drawRedNebula(t) {
+  // Blur each group once, using a pixel-aligned tile padded for the largest dot.
+  function drawParticleLayer(cx, cy, radius, paint) {
+    if (!dots) {
+      paint(ctx);
+      return;
+    }
+    const half = Math.ceil((radius + 5) * dpr);
+    const size = half * 2;
+    const left = Math.round(cx * dpr) - half;
+    const top = Math.round(cy * dpr) - half;
+    if (particleLayer.width < size || particleLayer.height < size) {
+      particleLayer.width = size;
+      particleLayer.height = size;
+    }
+    dots.resetTransform();
+    dots.clearRect(0, 0, size, size);
+    dots.setTransform(dpr, 0, 0, dpr, -left, -top);
+    dots.globalCompositeOperation = ctx.globalCompositeOperation;
+    paint(dots);
+    ctx.drawImage(particleLayer, 0, 0, size, size, left / dpr, top / dpr, size / dpr, size / dpr);
+  }
+
+  function drawRedNebula(t, age) {
     ctx.save();
     ctx.filter = 'blur(2px)';
     const cx = width * 0.13 + parallax.x * 1.5;
     const cy = height * 0.77 + parallax.y * 1.5;
     const maxRadius = Math.min(width, height) * 0.17;
     const pulse = (t % 20) / 20;
+    const enter = Math.max(0, 1 - age / 0.7);
+    const fadeIn = Math.min(1, age / 0.45);
     const glowRadius = maxRadius * (0.65 + pulse * 0.45);
     const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius);
-    glow.addColorStop(0, `rgba(185,40,60,${0.24 * (1 - pulse)})`);
+    glow.addColorStop(0, `rgba(185,40,60,${(0.24 * (1 - pulse) + 0.1 * enter) * fadeIn})`);
     glow.addColorStop(0.55, 'rgba(125,22,48,0.08)');
     glow.addColorStop(1, 'rgba(50,5,20,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(cx - glowRadius, cy - glowRadius, glowRadius * 2, glowRadius * 2);
 
-    for (const particle of nebulaParticles) {
-      const cycle = (t / 18 + particle.phase) % 1;
-      const distance = cycle * maxRadius * particle.distance;
-      const angle = particle.angle + Math.sin(t * 0.04) * 0.12;
-      const x = cx + Math.cos(angle) * distance;
-      const y = cy + Math.sin(angle) * distance * 0.62;
-      const alpha = Math.sin(cycle * Math.PI) * 0.28 * (1 - particle.distance * 0.35);
-      ctx.fillStyle = `rgba(185,48,68,${alpha})`;
-      ctx.beginPath();
-      ctx.arc(x, y, particle.size * (0.6 + cycle), 0, Math.PI * 2);
-      ctx.fill();
-    }
+    drawParticleLayer(cx, cy, maxRadius, layer => {
+      const rotation = Math.sin(t * 0.04) * 0.12;
+      for (const particle of nebulaParticles) {
+        const cycle = (t / 18 + particle.phase) % 1;
+        const distance = cycle * maxRadius * particle.distance;
+        const angle = particle.angle + rotation;
+        const x = cx + Math.cos(angle) * distance;
+        const y = cy + Math.sin(angle) * distance * 0.62;
+        const alpha = Math.sin(cycle * Math.PI) * 0.28 * (1 - particle.distance * 0.35) * fadeIn * (1 + enter * 0.35);
+        layer.fillStyle = `rgba(185,48,68,${alpha})`;
+        layer.beginPath();
+        layer.arc(x, y, particle.size * (0.6 + cycle), 0, Math.PI * 2);
+        layer.fill();
+      }
+    });
 
-    ctx.strokeStyle = `rgba(145,35,55,${(1 - pulse) * 0.1})`;
+    ctx.strokeStyle = `rgba(145,35,55,${((1 - pulse) * 0.1 + enter * 0.08) * fadeIn})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.ellipse(cx, cy, maxRadius * pulse, maxRadius * pulse * 0.62, 0, 0, Math.PI * 2);
@@ -136,18 +189,20 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.restore();
   }
 
-  function drawCreationNebula(t) {
+  function drawCreationNebula(t, age) {
     const cx = width * 0.27 + parallax.x;
     const cy = height * 0.29 + parallax.y;
     const cloudWidth = Math.min(width, height) * 0.34;
     const pulse = (t % 16) / 16;
+    const enter = Math.max(0, 1 - age / 0.75);
+    const fadeIn = Math.min(1, age / 0.5);
     const burstX = cx;
     const burstY = cy - cloudWidth * 0.08;
 
     ctx.save();
     ctx.filter = 'blur(2.2px)';
     const glow = ctx.createRadialGradient(burstX, burstY, 0, burstX, burstY, cloudWidth * (0.6 + pulse * 0.2));
-    glow.addColorStop(0, `rgba(220,150,90,${0.025 * (1 - pulse)})`);
+    glow.addColorStop(0, `rgba(220,150,90,${(0.025 * (1 - pulse) + 0.025 * enter) * fadeIn})`);
     glow.addColorStop(0.45, 'rgba(105,85,90,0.025)');
     glow.addColorStop(1, 'rgba(40,50,70,0)');
     ctx.fillStyle = glow;
@@ -156,7 +211,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (creationSprite) {
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      ctx.globalAlpha = 0.1;
+      const creationFade = creationFadeStart === null ? 0 : Math.min(1, (t - creationFadeStart) / 0.6);
+      ctx.globalAlpha = 0.1 * creationFade * fadeIn;
       ctx.translate(cx, cy);
       ctx.rotate(Math.sin(t * 0.04) * 0.04);
       const scale = 1 + Math.sin(t * 0.12) * 0.025;
@@ -166,46 +222,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     ctx.globalCompositeOperation = 'lighter';
-    for (const particle of creationParticles) {
-      const cycle = (t / 14 + particle.phase) % 1;
-      const distance = cycle * cloudWidth * 0.65 * particle.distance;
-      const x = burstX + Math.cos(particle.angle) * distance;
-      const y = burstY + Math.sin(particle.angle) * distance * 0.75;
-      const alpha = Math.sin(cycle * Math.PI) * 0.04;
-      ctx.fillStyle = particle.warm ? `rgba(230,165,100,${alpha})` : `rgba(150,200,220,${alpha})`;
-      ctx.beginPath();
-      ctx.arc(x, y, particle.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = `rgba(220,155,95,${(1 - pulse) * 0.05})`;
+    drawParticleLayer(burstX, burstY, cloudWidth * 0.65, layer => {
+      for (const particle of creationParticles) {
+        const cycle = (t / 14 + particle.phase) % 1;
+        const distance = cycle * cloudWidth * 0.65 * particle.distance;
+        const x = burstX + Math.cos(particle.angle) * distance;
+        const y = burstY + Math.sin(particle.angle) * distance * 0.75;
+        const alpha = Math.sin(cycle * Math.PI) * 0.04 * fadeIn * (1 + enter * 0.5);
+        layer.fillStyle = particle.warm ? `rgba(230,165,100,${alpha})` : `rgba(150,200,220,${alpha})`;
+        layer.beginPath();
+        layer.arc(x, y, particle.size, 0, Math.PI * 2);
+        layer.fill();
+      }
+    });
+    ctx.strokeStyle = `rgba(220,155,95,${((1 - pulse) * 0.05 + enter * 0.05) * fadeIn})`;
     ctx.lineWidth = 0.8;
     ctx.beginPath();
     ctx.ellipse(burstX, burstY, cloudWidth * pulse * 0.55, cloudWidth * pulse * 0.38, 0, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = 'rgba(240,205,150,0.35)';
+    ctx.fillStyle = `rgba(240,205,150,${(0.35 + enter * 0.3) * fadeIn})`;
     ctx.beginPath();
     ctx.arc(burstX, burstY, 1.1, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 
-  function drawPlanetRing(cx, cy, radius, t, front) {
+  function drawPlanetRing(cx, cy, radius, front) {
     const tilt = -0.35;
-    for (const particle of ringParticles) {
-      const angle = particle.angle + t * 0.04;
-      if ((Math.sin(angle) > 0) !== front) continue;
-      const orbitX = Math.cos(angle) * radius * particle.distance;
-      const orbitY = Math.sin(angle) * radius * particle.distance * 0.4;
-      const x = cx + orbitX * Math.cos(tilt) - orbitY * Math.sin(tilt);
-      const y = cy + orbitX * Math.sin(tilt) + orbitY * Math.cos(tilt);
-      ctx.fillStyle = `rgba(240,190,85,${particle.alpha * (front ? 0.85 : 0.5)})`;
-      ctx.beginPath();
-      ctx.arc(x, y, particle.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    drawParticleLayer(cx, cy, radius * 2.3, layer => {
+      for (const particle of ringParticles) {
+        const angle = particle.angle + ringAngle;
+        if ((Math.sin(angle) > 0) !== front) continue;
+        const orbitX = Math.cos(angle) * radius * particle.distance;
+        const orbitY = Math.sin(angle) * radius * particle.distance * 0.4;
+        const x = cx + orbitX * Math.cos(tilt) - orbitY * Math.sin(tilt);
+        const y = cy + orbitX * Math.sin(tilt) + orbitY * Math.cos(tilt);
+        layer.fillStyle = `rgba(240,190,85,${particle.alpha * (front ? 0.85 : 0.5)})`;
+        layer.beginPath();
+        layer.arc(x, y, particle.size, 0, Math.PI * 2);
+        layer.fill();
+      }
+    });
   }
 
-  function drawPlanet(t) {
+  function drawPlanet(t, age) {
     ctx.save();
     ctx.filter = 'blur(2.2px)';
     const cx = width * 0.84 + parallax.x * 2;
@@ -223,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.beginPath();
     ctx.ellipse(cx, cy, radius * 2, radius * 0.65, -0.35, 0, Math.PI * 2);
     ctx.stroke();
-    drawPlanetRing(cx, cy, radius, t, false);
+    drawPlanetRing(cx, cy, radius, false);
     ctx.filter = 'blur(2.2px)';
 
     const body = ctx.createRadialGradient(cx - radius * 0.35, cy - radius * 0.35, radius * 0.1, cx, cy, radius);
@@ -265,19 +325,36 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.stroke();
     ctx.filter = 'blur(0.8px)';
-    drawPlanetRing(cx, cy, radius, t, true);
+    drawPlanetRing(cx, cy, radius, true);
+    if (age < 0.6) {
+      const glintAngle = ringAngle * 2.4;
+      ctx.strokeStyle = `rgba(255,215,130,${0.35 * (1 - age / 0.6)})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * 2, radius * 0.65, -0.35, glintAngle, glintAngle + 0.55);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
-  function drawStars(t) {
+  function drawStars(t, warp) {
     for (const star of stars) {
-      const x = (star.x * (width + 40) + t * star.speed) % (width + 40) - 20 + parallax.x * star.depth;
+      const x = (star.x * (width + 40) + star.offset) % (width + 40) - 20 + parallax.x * star.depth;
       const y = star.y * height + Math.sin(t * 0.08 + star.phase) * 3 + parallax.y * star.depth;
       const alpha = star.alpha * (0.55 + 0.45 * Math.sin(t * star.twinkle + star.phase));
       ctx.fillStyle = star.warm ? `rgba(240,220,170,${alpha})` : `rgba(205,229,255,${alpha})`;
       ctx.beginPath();
       ctx.arc(x, y, star.radius, 0, Math.PI * 2);
       ctx.fill();
+
+      if (warp > 1.03 && star.radius > 1.15) {
+        ctx.strokeStyle = `rgba(205,229,255,${alpha * 0.3 * (warp - 1)})`;
+        ctx.lineWidth = star.radius * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(x - star.speed * warp * 0.12, y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
 
       if (star.radius > 1.5) {
         ctx.strokeStyle = `rgba(205,229,255,${alpha * 0.28})`;
@@ -338,6 +415,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const delta = Math.min((now - last) / 1000, 0.1);
     last = now;
     time += delta;
+    const age = Math.max(0, time - entranceStart);
+    const warpProgress = Math.min(1, age / 0.45);
+    const warp = 1 + 2.2 * Math.pow(1 - warpProgress, 2);
+    const ringBoost = Math.max(0, 1 - age / 0.7);
+    ringAngle += delta * (0.04 + 0.18 * ringBoost * ringBoost);
+    for (const star of stars) star.offset += star.speed * delta * warp;
     parallax.x += (parallax.targetX - parallax.x) * 0.04;
     parallax.y += (parallax.targetY - parallax.y) * 0.04;
     nebula.style.setProperty('--nebula-x', `${parallax.x * -4}px`);
@@ -345,18 +428,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'lighter';
-    drawRedNebula(time);
-    drawCreationNebula(time);
+    drawRedNebula(time, age);
+    drawCreationNebula(time, age);
     ctx.globalCompositeOperation = 'source-over';
-    drawPlanet(time);
+    ctx.globalAlpha = Math.min(1, age / 0.5);
+    drawPlanet(time, age);
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'lighter';
-    drawStars(time);
+    drawStars(time, warp);
     drawMeteor(time);
   }
 
   function start() {
     if (running || motion.matches || !visible || document.hidden) return;
     resize();
+    ensureCreationSprite();
+    if (entrancePending) {
+      entranceStart = time;
+      entrancePending = false;
+    }
     container.classList.add('is-animated');
     running = true;
     last = performance.now();
@@ -393,7 +483,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ? window.wsInstance.slides.findIndex(item => item.el === slide) + 1
     : Array.from(document.querySelectorAll('#webslides > section.slide')).indexOf(slide) + 1;
   document.getElementById('webslides').addEventListener('ws:slide-change', event => {
+    const wasVisible = visible;
     visible = event.detail.currentSlide === slideIndex;
+    if (visible && !wasVisible) entrancePending = true;
     update();
   });
 

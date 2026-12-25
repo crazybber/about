@@ -42,6 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineWidth = 0.8;
+    ctx.setLineDash([1, 2.5]);
   }
 
   function waveY(x, stream, t) {
@@ -51,10 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function drawAmbient(t) {
+    ctx.fillStyle = 'rgb(240,210,150)';
     for (const particle of ambient) {
       const x = (particle.x * (width + 40) + t * particle.speed) % (width + 40) - 20;
       const y = particle.y * height + Math.sin(t * 0.25 + particle.phase) * 12;
-      ctx.fillStyle = `rgba(240,210,150,${particle.alpha})`;
+      ctx.globalAlpha = particle.alpha;
       ctx.beginPath();
       ctx.arc(x, y, particle.radius, 0, Math.PI * 2);
       ctx.fill();
@@ -62,9 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function drawStream(stream, t) {
+    ctx.globalAlpha = 1;
     ctx.strokeStyle = `rgba(${stream.color},${stream.alpha})`;
-    ctx.lineWidth = 0.8;
-    ctx.setLineDash([1, 2.5]);
     ctx.beginPath();
     for (let x = -20; x <= width + 20; x += 16) {
       const y = waveY(x, stream, t);
@@ -72,16 +75,17 @@ document.addEventListener('DOMContentLoaded', () => {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    ctx.setLineDash([]);
 
+    ctx.fillStyle = `rgb(${stream.color})`;
     const span = width + 180;
     for (let i = 0; i < 80; i++) {
       const x = (i * span / 80 + t * stream.speed + stream.phase * 60) % span - 90;
+      const radius = 0.6 + (i % 8 === 0 ? 1.2 : 0.4);
+      if (x + radius <= -10 || x - radius >= width + 10) continue;
       const y = waveY(x, stream, t);
       const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.2 + i * 0.7 + stream.phase));
-      const radius = 0.6 + (i % 8 === 0 ? 1.2 : 0.4);
       const edgeFade = Math.min(1, Math.max(0, (x + 90) / 160), Math.max(0, (width + 90 - x) / 160));
-      ctx.fillStyle = `rgba(${stream.color},${(0.3 + twinkle * 0.65) * edgeFade})`;
+      ctx.globalAlpha = (0.3 + twinkle * 0.65) * edgeFade;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
       ctx.fill();
@@ -97,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
     last = now;
     time += delta;
     ctx.clearRect(0, 0, width, height);
-    ctx.globalCompositeOperation = 'lighter';
     for (const stream of streams) drawStream(stream, time);
     drawAmbient(time);
   }

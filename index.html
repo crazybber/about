@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#0b0e14">
 <link rel="stylesheet" href="css/webslides.css">
 <link rel="stylesheet" href="css/custom.css">
+<link rel="preload" href="fonts/JetBrainsMono.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body class="redesign">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -106,7 +107,7 @@
         </div>
       </div>
       <aside class="about-profile" aria-label="Profile">
-        <div class="profile-avatar"><img src="img/avatar.jpg" alt="Edward's avatar" width="96" height="96"></div>
+        <div class="profile-avatar"><img src="img/avatar.jpg" alt="Edward's avatar" width="96" height="96" loading="lazy" decoding="async"></div>
         <div class="profile-names">
           <p class="profile-name">Edward</p>
           <p class="profile-handle">@crazybber</p>
@@ -149,7 +150,7 @@
   </section>
 
   <section class="slide design-slide dream-slide" id="dream">
-    <span class="background cosmos-nebula" style="background-image:url('img/cosmos.png')"></span>
+    <span class="background cosmos-nebula"></span>
     <div class="dream-space" aria-hidden="true"><canvas id="dream-space-canvas"></canvas></div>
     <header class="site-header">
       <a class="brand" href="#slide=1" aria-label="arch.run home"><span class="brand-mark"></span><span>arch.run</span></a>
@@ -163,9 +164,12 @@
       </nav>
     </header>
     <div class="slide-body dream-content">
-      <p class="kicker">03 / MY TARGET</p>
+      <p class="kicker">03 / MY DREAM</p>
       <h2 class="dream-title">Star &amp; Space</h2>
-      <p class="dream-code"><span class="prompt">$</span> I have a big dream: flying in the cosmos.</p>
+      <p class="dream-code" lang="en">
+        <span class="dream-opening"><span class="prompt">$</span> <span class="type-writer">I dream of one day piloting a starship from star to star.</span></span>
+        <span class="type-writer">Long after the credits roll on films like Interstellar, I can still picture it: Earth shrinking to a blue dot behind me, a thousand worlds ahead, each with its own sunrise. On the first of those worlds, I step out of the airlock into the blue light of two moons. I look up and search for our Sun. For the first time, home is a star.</span><span class="type-cursor" aria-hidden="true">|</span>
+      </p>
     </div>
   </section>
 
@@ -183,7 +187,7 @@
       </nav>
     </header>
     <div class="slide-body wish-content">
-      <figure class="wish-figure"><img src="img/davinci.png" alt="Leonardo da Vinci" width="380" height="420"></figure>
+      <figure class="wish-figure"><picture><source type="image/webp" srcset="img/davinci.webp"><img src="img/davinci.png" alt="Leonardo da Vinci" width="380" height="420" loading="lazy" decoding="async"></picture></figure>
       <div class="wish-right">
         <p class="kicker">04 / BEST WISH</p>
         <p class="wish-mark" aria-hidden="true">“</p>
@@ -248,6 +252,15 @@
   </section>
 </article>
 
+<!--
+  Script order is part of the startup contract:
+  1. main.js  – WebSlides constructor, needs webslides.js & index.js
+  2. webslides.js – engine, keyboard, zoom, clone deck
+  3. index.js – webpack runtime, boots modules into window.WebSlides
+  4. Scene renderers – each listens to ws:slide-change independently
+     Do not reorder without re‑verifying deep‑links, keyboard/touch,
+     zoom overview and print mode.
+-->
 <script src="js/main.js"></script>
 <script src="js/webslides.js"></script>
 <script src="js/index.js"></script>

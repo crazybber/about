@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     warm: i % 8 === 0,
   }));
   const pulses = Array.from({ length: 7 }, () => ({ progress: 0, a: 0, b: 1, speed: 0.5, warm: false }));
+  const positions = nodes.map(() => ({ x: 0, y: 0, fade: 0 }));
 
   let width = 0;
   let height = 0;
@@ -25,13 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let raf = 0;
   let running = false;
   let visible = slide.classList.contains('current');
-  let positions = [];
 
   function updatePositions(t) {
-    positions = nodes.map(node => ({
-      x: node.x * width + Math.sin(t * node.speed + node.phase) * 13,
-      y: node.y * height + Math.cos(t * node.speed * 0.8 + node.phase) * 9,
-    }));
+    nodes.forEach((node, i) => {
+      const point = positions[i];
+      point.x = node.x * width + Math.sin(t * node.speed + node.phase) * 13;
+      point.y = node.y * height + Math.cos(t * node.speed * 0.8 + node.phase) * 9;
+      point.fade = edgeFade(point.x, point.y);
+    });
   }
 
   function maxDistance() {
@@ -43,15 +45,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return 0.25 + 0.75 * Math.min(1, distance / (Math.min(width, height) * 0.42));
   }
 
-  function resetPulse(pulse) {
+  function distanceSquared(a, b) {
+    const dx = a.x - b.x;
+    const dy = a.y - b.y;
+    return dx * dx + dy * dy;
+  }
+
+  function pulsePairs() {
     const pairs = [];
-    const limit = maxDistance() * 1.25;
+    const limitSquared = (maxDistance() * 1.25) ** 2;
     for (let i = 0; i < positions.length; i++) {
       for (let j = i + 1; j < positions.length; j++) {
-        const distance = Math.hypot(positions[i].x - positions[j].x, positions[i].y - positions[j].y);
-        if (distance < limit) pairs.push([i, j]);
+        if (distanceSquared(positions[i], positions[j]) < limitSquared) pairs.push([i, j]);
       }
     }
+    return pairs;
+  }
+
+  function resetPulse(pulse, pairs = pulsePairs()) {
     const pair = pairs.length ? pairs[Math.floor(Math.random() * pairs.length)] : [0, 1];
     pulse.a = pair[0];
     pulse.b = pair[1];
@@ -68,8 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!width || !height) return;
     updatePositions(time);
-    pulses.forEach(resetPulse);
+    const pairs = pulsePairs();
+    pulses.forEach(pulse => resetPulse(pulse, pairs));
   }
 
   function drawLinks() {
@@ -78,9 +91,10 @@ document.addEventListener('DOMContentLoaded', () => {
       for (let j = i + 1; j < positions.length; j++) {
         const a = positions[i];
         const b = positions[j];
-        const distance = Math.hypot(a.x - b.x, a.y - b.y);
-        if (distance >= limit) continue;
-        const fade = Math.min(edgeFade(a.x, a.y), edgeFade(b.x, b.y));
+        const squared = distanceSquared(a, b);
+        if (squared >= limit * limit) continue;
+        const distance = Math.sqrt(squared);
+        const fade = Math.min(a.fade, b.fade);
         ctx.strokeStyle = `rgba(100,190,225,${(1 - distance / limit) * 0.28 * fade})`;
         ctx.lineWidth = 0.8;
         ctx.beginPath();
@@ -94,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function drawNodes(t) {
     nodes.forEach((node, i) => {
       const point = positions[i];
-      const alpha = (0.42 + 0.22 * Math.sin(t * 0.6 + node.phase)) * edgeFade(point.x, point.y);
+      const alpha = (0.42 + 0.22 * Math.sin(t * 0.6 + node.phase)) * point.fade;
       ctx.fillStyle = node.warm ? `rgba(240,180,65,${alpha})` : `rgba(125,215,240,${alpha})`;
       ctx.beginPath();
       ctx.arc(point.x, point.y, node.radius, 0, Math.PI * 2);
@@ -103,10 +117,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function drawPulses(delta) {
+    const limitSquared = (maxDistance() * 1.7) ** 2;
     for (const pulse of pulses) {
       const a = positions[pulse.a];
       const b = positions[pulse.b];
-      if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) > maxDistance() * 1.7) {
+      if (!a || !b || distanceSquared(a, b) > limitSquared) {
         resetPulse(pulse);
         continue;
       }

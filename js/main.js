@@ -5,7 +5,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const ws = new WebSlides({ loop: false });
   window.wsInstance = ws;
+  // A failed <source> request does not automatically retry the <img> URL.
+  document.querySelectorAll('.wish-figure picture img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.parentElement.querySelector('source[type="image/webp"]')?.remove();
+    }, { once: true });
+  });
+
   if (isPrintMode) {
+    ws.el.querySelectorAll('img[loading="lazy"]').forEach(img => {
+      img.loading = 'eager';
+    });
     ws.slides.forEach(slide => slide.show());
   }
 
