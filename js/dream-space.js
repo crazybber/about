@@ -6,12 +6,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const slide = canvas.closest('.slide');
   const nebula = slide.querySelector('.cosmos-nebula');
   let keyOffset = 0;
-  for (const part of slide.querySelectorAll('.type-writer, .type-cursor')) {
-    const keys = part.textContent.length;
-    part.style.setProperty('--key-offset', keyOffset);
-    part.style.setProperty('--typing-keys', keys);
-    keyOffset += keys;
+  for (const part of slide.querySelectorAll('.type-writer')) {
+    const characters = document.createDocumentFragment();
+    for (const character of part.textContent) {
+      if (character === ' ') {
+        characters.appendChild(document.createTextNode(character));
+      } else {
+        const key = document.createElement('span');
+        key.className = 'type-character';
+        key.style.setProperty('--reveal-delay', `${900 + keyOffset * 100}ms`);
+        key.textContent = character;
+        characters.appendChild(key);
+      }
+      keyOffset++;
+    }
+    part.replaceChildren(characters);
   }
+  slide.querySelector('.type-cursor').style.setProperty('--reveal-delay', `${900 + keyOffset * 100}ms`);
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;

@@ -806,32 +806,24 @@ html:not(.ws-ready) .redesign #webslides > .design-slide:not(.current),
   }
 
   .dream-slide.current .dream-code {
-    --key-time: 100ms;
     animation: dream-rise 350ms ease-out 700ms both;
   }
 
-  .dream-slide.current .type-writer,
-  .dream-slide.current .type-cursor {
-    --typing-delay: calc(900ms + var(--key-offset) * var(--key-time));
-  }
-
   .dream-slide.current .dream-code > .type-writer {
-    /* Keep spaces at line breaks so each mask step covers one whole character. */
     white-space: pre-wrap;
   }
 
-  .dream-slide.current .type-writer {
-    mask: linear-gradient(#000, #000) left / 100% 100% no-repeat;
-    animation: type-reveal calc(var(--typing-keys) * var(--key-time)) steps(var(--typing-keys), start) var(--typing-delay) backwards;
+  .dream-slide.current .type-character {
+    animation: type-reveal 1ms step-end var(--reveal-delay) backwards;
   }
 
   .dream-slide.current .type-cursor {
-    animation: cursor-blink 0.8s step-end var(--typing-delay) infinite;
+    animation: cursor-blink 0.8s step-end var(--reveal-delay) infinite;
   }
 
   @keyframes type-reveal {
-    from { mask-size: 0% 100%; }
-    to   { mask-size: 100% 100%; }
+    from { opacity: 0; }
+    to   { opacity: 1; }
   }
 
   @keyframes cursor-blink {
